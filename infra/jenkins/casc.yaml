@@ -9,6 +9,12 @@ jenkins:
       users:
         - id: "${JENKINS_ADMIN_ID}"
           password: "${JENKINS_ADMIN_PASSWORD}"
+        - id: "anass"
+          password: "${JENKINS_ANASS_PASSWORD}"
+        - id: "ilyass"
+          password: "${JENKINS_ILYASS_PASSWORD}"
+        - id: "radouane"
+          password: "${JENKINS_RADOUANE_PASSWORD}"
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
@@ -36,7 +42,7 @@ credentials:
 
 unclassified:
   location:
-    url: "http://localhost:8091/"
+    url: "${JENKINS_PUBLIC_URL}/"
   sonarGlobalConfiguration:
     buildWrapperEnabled: true
     installations:
