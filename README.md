@@ -14,7 +14,7 @@ java -jar target/code212-projets-1.0.0.jar 8080
 curl -fsS http://127.0.0.1:8080/health
 ```
 
-Jenkins et SonarQube : voir [infra/README.md](infra/README.md).
+Jenkins de référence : https://jenkins-code212.ayoubtrd.com. Installation et scripts : voir [infra/README.md](infra/README.md).
 
 ## Chantiers
 
@@ -49,7 +49,3 @@ Le projet part du projet 1, sans kit de départ. Les éléments que l'énoncé d
 | Modèle des soumissions, ses tests JUnit et la démonstration V1/V2 | Ayoub |
 | Dockerfile de l'application | Ilyass |
 | CSV d'événements fictifs, avec V1 en échec et V2 livrée en 13 minutes | Radouane |
-
-## À finir en phase 0
-
-- [ ] Choisir le Jenkins de référence et y obtenir un premier build vert
