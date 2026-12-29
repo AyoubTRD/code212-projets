@@ -18,6 +18,8 @@ Jenkins et SonarQube : voir [infra/README.md](infra/README.md).
 
 ## Chantiers
 
+États, événements et registre : voir [docs/decisions.md](docs/decisions.md).
+
 Le détail est dans [Repartition_Projet_02.pdf](Repartition_Projet_02.pdf).
 
 | | Membre | Rôle |
@@ -50,6 +52,4 @@ Le projet part du projet 1, sans kit de départ. Les éléments que l'énoncé d
 
 ## À finir en phase 0
 
-- [ ] Faire valider le groupe de quatre par l'encadrant
-- [ ] Valider à quatre les états et le format des événements
 - [ ] Choisir le Jenkins de référence et y obtenir un premier build vert
