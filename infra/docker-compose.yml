@@ -4,7 +4,7 @@ services:
     build: ./jenkins
     image: code212-projets-jenkins:2.580.3
     ports: ["127.0.0.1:8091:8080"]
-    group_add: ["0"]          # accès au socket Docker (root:root 660)
+    group_add: ["${DOCKER_GID:-0}"]  # groupe du socket Docker, vu depuis le conteneur
     environment:
       JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Duser.timezone=Africa/Casablanca"
       CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
@@ -13,7 +13,7 @@ services:
     volumes:
       - jenkins_home:/var/jenkins_home
       - ./jenkins/casc.yaml:/usr/share/jenkins/casc.yaml:ro
-      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
     restart: unless-stopped
 
   sonarqube:
@@ -24,6 +24,15 @@ services:
     volumes:
       - sonar_data:/opt/sonarqube/data
       - sonar_extensions:/opt/sonarqube/extensions
+    restart: unless-stopped
+
+  # Accès public à Jenkins : docker compose --profile public up -d
+  tunnel:
+    image: cloudflare/cloudflared:2026.5.1
+    profiles: [public]
+    command: tunnel --no-autoupdate --url http://jenkins:8080 run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     restart: unless-stopped
 
 volumes:

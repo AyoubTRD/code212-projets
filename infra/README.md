@@ -1,17 +1,23 @@
 # Jenkins et SonarQube du projet 2
 
-Conteneurs, volumes et ports distincts de ceux du projet 1, dont les builds restent intacts.
+**Jenkins de référence : https://jenkins-code212.ayoubtrd.com** (un compte par membre). Tous les builds et captures du rapport en viennent.
 
-Première installation :
+Il tourne sur un serveur, sous un utilisateur dédié `code212` avec Docker sans root, et sort par un tunnel Cloudflare. SonarQube reste local au serveur.
+
+## Installer
 
 1. `cp .env.example .env`, puis remplir tout sauf `SONAR_TOKEN`
 2. `docker compose up -d --build`
 3. Quand SonarQube répond, `./setup-sonar.sh`, puis `docker compose up -d jenkins`
 
-Ensuite :
+Jenkins est alors sur http://localhost:8091 et SonarQube sur http://localhost:9001.
 
-- Jenkins : http://localhost:8091 ; SonarQube : http://localhost:9001
-- Arrêter sans perdre les builds : `docker compose stop`
+Sur le serveur, remplir aussi `JENKINS_PUBLIC_URL`, `TUNNEL_TOKEN`, `DOCKER_SOCK` et `DOCKER_GID` (groupe du socket vu depuis le conteneur : `ls -ln /var/run/docker.sock`), puis `docker compose --profile public up -d`.
+
+## Utiliser
+
+Les scripts visent `JENKINS_PUBLIC_URL` :
+
 - `index.sh <étiquette>` lance l'indexation manuelle du Multibranch (pas de webhook GitHub)
 - `build.sh code212-projets/<branche> <dossier> <étiquette>` lance un build et range ses preuves dans `preuves/<dossier>`
 - `approuver.sh code212-projets/main <build> proceedEmpty|abort` répond à une approbation

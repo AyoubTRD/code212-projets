@@ -47,16 +47,17 @@ pipeline {
                     }
                 }
 
+                // Avec Docker sans root, Jenkins ne fixe pas l'utilisateur : Git refuserait alors le workspace.
                 stage('Compatibilité JDK') {
                     parallel {
                         stage('JDK 17') {
-                            agent { docker { image 'maven:3.9.16-eclipse-temurin-17'; label 'docker' } }
+                            agent { docker { image 'maven:3.9.16-eclipse-temurin-17'; label 'docker'; args '-u 1000:1000' } }
                             steps { verifierAvecJdk('17') }
                             post { always { junit 'target/surefire-reports/TEST-*.xml' } }
                         }
 
                         stage('JDK 21') {
-                            agent { docker { image 'maven:3.9.16-eclipse-temurin-21'; label 'docker' } }
+                            agent { docker { image 'maven:3.9.16-eclipse-temurin-21'; label 'docker'; args '-u 1000:1000' } }
                             steps { verifierAvecJdk('21') }
                             post { always { junit 'target/surefire-reports/TEST-*.xml' } }
                         }
