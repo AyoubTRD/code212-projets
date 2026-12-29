@@ -41,17 +41,6 @@ class ApplicationTest {
     }
 
     @Test
-    void materielsRenvoieLeCatalogueTrie() throws Exception {
-        assertEquals("3D-01 Imprimante 3D\nCAM-01 Caméra\nVR-01 Casque VR\n",
-            envoyer("GET", "/materiels").body());
-    }
-
-    @Test
-    void reservationsContientLaReservationDeDemonstration() throws Exception {
-        assertTrue(envoyer("GET", "/reservations").body().contains("materiel=CAM-01"));
-    }
-
-    @Test
     void sousRouteInconnueRenvoie404() throws Exception {
         assertEquals(404, envoyer("GET", "/health/inconnu").statusCode());
     }

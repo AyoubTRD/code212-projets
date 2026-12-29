@@ -1,26 +1,39 @@
-# Réservation de matériel · Code 212
+# Code 212 Projets
 
-Service Java 17 pour un catalogue de matériel et la réservation de créneaux. Le domaine gère les réservations, les conflits horaires et les annulations en mémoire. Le serveur HTTP de démonstration expose trois routes GET et écoute uniquement sur la machine locale. Les opérations métier de création et d’annulation sont couvertes par les tests et restent dans le service Java.
+Suivi des versions soumises au Centre Code 212, du commit Git au Product Label.
 
-## Démarrage local
+**État actuel : socle.** Le serveur n'expose que `/health`. Le reste arrive avec les chantiers. La base vient de [reservations-code212](https://github.com/AyoubTRD/reservations-code212) (projet 1, commit `5cd8bdf`).
 
-Avec un JDK 17+, Maven 3.9+ et accès à Maven Central ou au miroir de l’établissement pour le premier build :
+## Démarrage
+
+Avec un JDK 17+ et Maven 3.9+ :
 
 ```sh
 mvn -B clean verify
-java -jar target/reservations-1.0.0.jar 8080
-```
-
-Depuis un second terminal :
-
-```sh
+java -jar target/code212-projets-1.0.0.jar 8080
 curl -fsS http://127.0.0.1:8080/health
-curl -fsS http://127.0.0.1:8080/materiels
-curl -fsS http://127.0.0.1:8080/reservations
 ```
 
-La première commande renvoie `ok`. Le catalogue contient trois matériels et une réservation de démonstration apparaît dans la liste. Arrêtez le serveur avec Ctrl+C.
+Jenkins et SonarQube : voir [infra/README.md](infra/README.md).
 
-## Jenkins
+## Chantiers
 
-Versionnez le contenu de cette archive à la racine d’un dépôt Git. Utilisez un agent Linux disposant de Git, du JDK 17+ et de Maven dans le PATH. Si plusieurs agents ont des configurations différentes, remplacez `agent any` par un bloc `agent { label 'LABEL_DU_LABO' }`. Créez un job Pipeline avec **Pipeline script from SCM**, sélectionnez Git et indiquez `Jenkinsfile` comme chemin du script. Le pipeline initial récupère les sources et lance Maven. Les TP indiquent les étapes à ajouter au fil des séances.
+Le détail est dans [Repartition_Projet_02.pdf](Repartition_Projet_02.pdf).
+
+| Chantier | Responsable | Branche |
+|---|---|---|
+| 01 PostgreSQL | A | `chantier-01-postgresql` |
+| 02 Contrat Pact | B | `chantier-02-pact` |
+| 03 Provenance de l'image | C | `chantier-03-provenance` |
+| 04 GitOps | C | `chantier-04-gitops` |
+| 05 Version dégradée | D | `chantier-05-version-degradee` |
+| 06 Mesures | D | `chantier-06-mesures` |
+
+Une PR par chantier, relue par une autre personne. Les preuves vont dans `preuves/`, avec le SHA ou le numéro de build. Un contrôle simulé est signalé comme tel.
+
+## À finir en phase 0
+
+- [ ] Récupérer le ZIP du projet 2 et intégrer le modèle Java, les cinq tests, le Dockerfile et le CSV
+- [ ] Faire valider le groupe de quatre par l'encadrant
+- [ ] Valider à quatre les états et le format des événements
+- [ ] Choisir le Jenkins de référence et y obtenir un premier build vert

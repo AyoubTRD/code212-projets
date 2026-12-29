@@ -1,9 +1,9 @@
-name: tp-jenkins
+name: code212-projets
 services:
   jenkins:
     build: ./jenkins
-    image: tp-jenkins:2.580.3
-    ports: ["127.0.0.1:8090:8080"]
+    image: code212-projets-jenkins:2.580.3
+    ports: ["127.0.0.1:8091:8080"]
     group_add: ["0"]          # accès au socket Docker (root:root 660)
     environment:
       JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Duser.timezone=Africa/Casablanca"
@@ -18,7 +18,7 @@ services:
 
   sonarqube:
     image: sonarqube:26.12.0.136340-community
-    ports: ["127.0.0.1:9000:9000"]
+    ports: ["127.0.0.1:9001:9000"]
     environment:
       SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
     volumes:

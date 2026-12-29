@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage : collect.sh <chemin/job> <numéro> <dossier de preuves> <étiquette>
 D="$(cd "$(dirname "$0")" && pwd)"; set -a; source "$D/.env"; set +a
-J="http://127.0.0.1:8090/job/$(echo "$1" | sed "s#/#/job/#g")/$2"; OUT="$D/../preuves/$3"; mkdir -p "$OUT"
+J="http://127.0.0.1:8091/job/$(echo "$1" | sed "s#/#/job/#g")/$2"; OUT="$D/../preuves/$3"; mkdir -p "$OUT"
 A="$JENKINS_ADMIN_ID:$JENKINS_ADMIN_PASSWORD"; F="$OUT/build-$2-$4"
 curl -s -u "$A" "$J/consoleText" > "$F.console.txt"
 curl -s -u "$A" "$J/api/json" > "$F.json"

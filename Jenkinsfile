@@ -9,7 +9,7 @@ pipeline {
     }
 
     environment {
-        JAR = 'target/reservations-1.0.0.jar'
+        JAR = 'target/code212-projets-1.0.0.jar'
         PORT_DEMO = '8212'
     }
 
@@ -67,11 +67,11 @@ pipeline {
                     when { expression { analyseSonarAutorisee() } }
                     steps {
                         // Même workspace que Maven : target/classes et jacoco.xml sont déjà présents.
-                        withSonarQubeEnv('SonarQube-TP') {
+                        withSonarQubeEnv('SonarQube') {
                             sh '''
                                 test -d target/classes && test -f target/site/jacoco/jacoco.xml
                                 mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
-                                    -Dsonar.projectKey=reservations-code212 \
+                                    -Dsonar.projectKey=code212-projets \
                                     -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                             '''
                         }
@@ -89,9 +89,9 @@ pipeline {
 
                 stage('Archivage du JAR') {
                     steps {
-                        sh 'sha256sum "$JAR" | tee reservations.sha256'
-                        archiveArtifacts artifacts: "${JAR},reservations.sha256", fingerprint: true
-                        stash name: 'jar-valide', includes: "${JAR},reservations.sha256"
+                        sh 'sha256sum "$JAR" | tee code212-projets.sha256'
+                        archiveArtifacts artifacts: "${JAR},code212-projets.sha256", fingerprint: true
+                        stash name: 'jar-valide', includes: "${JAR},code212-projets.sha256"
                     }
                 }
             }
@@ -124,7 +124,7 @@ pipeline {
                 unstash 'jar-valide'
                 sh label: 'Vérifier puis lancer le JAR', script: '''#!/bin/bash
                     set -euo pipefail
-                    sha256sum -c reservations.sha256
+                    sha256sum -c code212-projets.sha256
 
                     java -jar "$JAR" "$PORT_DEMO" > serveur.log 2>&1 &
                     pid=$!
@@ -149,9 +149,8 @@ pipeline {
 }
 
 // SonarQube Community n'analyse qu'une branche : une PR écraserait les résultats de main.
-// BRANCH_NAME est absent du job simple reservations-ci, qui suit toujours main.
 boolean analyseSonarAutorisee() {
-    return env.BRANCH_NAME == null || env.BRANCH_NAME == 'main'
+    return env.BRANCH_NAME == 'main'
 }
 
 // Chaque JDK a son workspace (alloué par Jenkins) et son dépôt Maven, pour ne rien partager en parallèle.
