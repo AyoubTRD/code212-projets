@@ -1,0 +1,32 @@
+name: tp-jenkins
+services:
+  jenkins:
+    build: ./jenkins
+    image: tp-jenkins:2.580.3
+    ports: ["127.0.0.1:8090:8080"]
+    group_add: ["0"]          # accès au socket Docker (root:root 660)
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Duser.timezone=Africa/Casablanca"
+      CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
+      TZ: Africa/Casablanca
+    env_file: .env
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./jenkins/casc.yaml:/usr/share/jenkins/casc.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    ports: ["127.0.0.1:9000:9000"]
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+  sonar_data:
+  sonar_extensions:

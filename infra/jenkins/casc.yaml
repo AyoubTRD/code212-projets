@@ -1,0 +1,88 @@
+jenkins:
+  systemMessage: "Jenkins de TP - Réservations Code 212"
+  numExecutors: 4
+  labelString: "linux docker"
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: GLOBAL
+              id: "sonar-token"
+              description: "Jeton d'analyse SonarQube"
+              secret: "${SONAR_TOKEN}"
+          - string:
+              scope: GLOBAL
+              id: "sonar-webhook-secret"
+              description: "Secret HMAC du webhook SonarQube"
+              secret: "${SONAR_WEBHOOK_SECRET}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "github-token"
+              description: "Jeton GitHub limité au dépôt de TP"
+              username: "${GITHUB_USER}"
+              password: "${GITHUB_TOKEN}"
+
+unclassified:
+  location:
+    url: "http://localhost:8090/"
+  sonarGlobalConfiguration:
+    buildWrapperEnabled: true
+    installations:
+      - name: "SonarQube-TP"
+        serverUrl: "http://sonarqube:9000"
+        credentialsId: "sonar-token"
+        webhookSecretId: "sonar-webhook-secret"
+
+jobs:
+  - script: |
+      pipelineJob('reservations-ci') {
+        description('TP 1, 2, 4 et 5 : Pipeline script from SCM, branche main')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/AyoubTRD/reservations-code212.git') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }
+  - script: |
+      multibranchPipelineJob('reservations-multibranch') {
+        description('TP 3 et 6 : branches et pull requests du depot GitHub')
+        branchSources {
+          branchSource {
+            source {
+              github {
+                id('reservations-code212')
+                repoOwner('AyoubTRD')
+                repository('reservations-code212')
+                repositoryUrl('https://github.com/AyoubTRD/reservations-code212')
+                configuredByUrl(true)
+                credentialsId('github-token')
+                traits {
+                  // 1 : ignorer les branches qui ont deja une PR ; 2 : construire la tete de la PR
+                  gitHubBranchDiscovery { strategyId(1) }
+                  gitHubPullRequestDiscovery { strategyId(2) }
+                }
+              }
+            }
+          }
+        }
+        factory { workflowBranchProjectFactory { scriptPath('Jenkinsfile') } }
+      }
