@@ -31,9 +31,18 @@ Le détail est dans [Repartition_Projet_02.pdf](Repartition_Projet_02.pdf).
 
 Une PR par chantier, relue par une autre personne. Les preuves vont dans `preuves/`, avec le SHA ou le numéro de build. Un contrôle simulé est signalé comme tel.
 
+## À écrire nous-mêmes
+
+Le projet part du projet 1, sans kit de départ. Les éléments que l'énoncé dit fournis sont donc à créer :
+
+| Élément | Responsable |
+|---|---|
+| Modèle des soumissions, ses tests JUnit et la démonstration V1/V2 | A |
+| Dockerfile de l'application | C |
+| CSV d'événements fictifs, avec V1 en échec et V2 livrée en 13 minutes | D |
+
 ## À finir en phase 0
 
-- [ ] Récupérer le ZIP du projet 2 et intégrer le modèle Java, les cinq tests, le Dockerfile et le CSV
 - [ ] Faire valider le groupe de quatre par l'encadrant
 - [ ] Valider à quatre les états et le format des événements
 - [ ] Choisir le Jenkins de référence et y obtenir un premier build vert
