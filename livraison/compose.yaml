@@ -1,0 +1,9 @@
+services:
+  application:
+    image: ${IMAGE_RECETTE:?Digest obligatoire}
+    ports:
+      - "127.0.0.1:8212:8080"
+    # Le HEALTHCHECK de l’image contrôle /health toutes les deux secondes.
+    read_only: true
+    tmpfs:
+      - /tmp
