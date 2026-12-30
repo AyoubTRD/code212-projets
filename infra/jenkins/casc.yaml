@@ -39,6 +39,12 @@ credentials:
               description: "Jeton GitHub limité au dépôt code212-projets"
               username: "${GITHUB_USER}"
               password: "${GITHUB_TOKEN}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "ghcr-code212"
+              description: "Publication des images sur GHCR"
+              username: "${GITHUB_USER}"
+              password: "${GHCR_TOKEN}"
 
 unclassified:
   location:
