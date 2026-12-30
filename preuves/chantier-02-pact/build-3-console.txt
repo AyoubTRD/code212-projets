@@ -1,0 +1,536 @@
+Started by user anass
+Connecting to https://api.github.com using AyoubTRD/****** (Jeton GitHub limité au dépôt code212-projets)
+Obtained Jenkinsfile from d89b204fef78ff78b75031b051e40688146763b8
+[Pipeline] Start of Pipeline
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Construction)
+[Pipeline] node
+[2026-12-30T18:35:21.992Z] Running on Jenkins in /var/jenkins_home/workspace/code212-projets_chantier-02-pact
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-30T18:35:22.173Z] The recommended git tool is: NONE
+[2026-12-30T18:35:22.173Z] using credential github-token
+[2026-12-30T18:35:22.185Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/code212-projets_chantier-02-pact/.git # timeout=10
+[2026-12-30T18:35:22.199Z] Fetching changes from the remote Git repository
+[2026-12-30T18:35:22.204Z]  > git config remote.origin.url https://github.com/AyoubTRD/code212-projets.git # timeout=10
+[2026-12-30T18:35:22.219Z] Fetching without tags
+[2026-12-30T18:35:22.219Z] Fetching upstream changes from https://github.com/AyoubTRD/code212-projets.git
+[2026-12-30T18:35:22.219Z]  > git --version # timeout=10
+[2026-12-30T18:35:22.228Z]  > git --version # 'git version 2.47.3'
+[2026-12-30T18:35:22.228Z] using GIT_ASKPASS to set credentials Jeton GitHub limité au dépôt code212-projets
+[2026-12-30T18:35:22.238Z]  > git fetch --no-tags --force --progress -- https://github.com/AyoubTRD/code212-projets.git +refs/heads/chantier-02-pact:refs/remotes/origin/chantier-02-pact # timeout=10
+[2026-12-30T18:35:22.520Z] Checking out Revision d89b204fef78ff78b75031b051e40688146763b8 (chantier-02-pact)
+[2026-12-30T18:35:22.520Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-30T18:35:22.529Z]  > git checkout -f d89b204fef78ff78b75031b051e40688146763b8 # timeout=10
+[2026-12-30T18:35:22.543Z] Commit message: "ci: add opt-in Pact failure demonstration"
+[2026-12-30T18:35:22.543Z]  > git rev-list --no-walk d89b204fef78ff78b75031b051e40688146763b8 # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-30T18:35:23.547Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tests unitaires et contrat consommateur)
+[Pipeline] sh
+[2026-12-30T18:35:24.097Z] + mvn -B clean test
+[2026-12-30T18:35:28.224Z] [INFO] Scanning for projects...
+[2026-12-30T18:35:28.224Z] [INFO]
+[2026-12-30T18:35:28.224Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:35:28.224Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:35:28.224Z] [INFO]   from pom.xml
+[2026-12-30T18:35:28.224Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:35:30.709Z] [INFO]
+[2026-12-30T18:35:30.709Z] [INFO] --- clean:3.2.0:clean (default-clean) @ code212-projets ---
+[2026-12-30T18:35:30.960Z] [INFO] Deleting /var/jenkins_home/workspace/code212-projets_chantier-02-pact/target
+[2026-12-30T18:35:30.960Z] [INFO]
+[2026-12-30T18:35:30.960Z] [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ code212-projets ---
+[2026-12-30T18:35:31.210Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/jacoco.exec
+[2026-12-30T18:35:31.210Z] [INFO]
+[2026-12-30T18:35:31.210Z] [INFO] --- resources:3.4.0:resources (default-resources) @ code212-projets ---
+[2026-12-30T18:35:31.460Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/main/resources
+[2026-12-30T18:35:31.460Z] [INFO]
+[2026-12-30T18:35:31.460Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ code212-projets ---
+[2026-12-30T18:35:31.711Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-30T18:35:31.711Z] [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[2026-12-30T18:35:33.578Z] [INFO]
+[2026-12-30T18:35:33.578Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ code212-projets ---
+[2026-12-30T18:35:33.578Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/test/resources
+[2026-12-30T18:35:33.578Z] [INFO]
+[2026-12-30T18:35:33.578Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ code212-projets ---
+[2026-12-30T18:35:33.828Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-30T18:35:33.828Z] [INFO] Compiling 5 source files with javac [debug release 17] to target/test-classes
+[2026-12-30T18:35:35.172Z] [INFO]
+[2026-12-30T18:35:35.172Z] [INFO] --- surefire:3.5.2:test (default-test) @ code212-projets ---
+[2026-12-30T18:35:35.723Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-30T18:35:35.723Z] [INFO]
+[2026-12-30T18:35:35.723Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:35:35.723Z] [INFO]  T E S T S
+[2026-12-30T18:35:35.723Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:35:38.957Z] SLF4J: No SLF4J providers were found.
+[2026-12-30T18:35:38.957Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-30T18:35:38.957Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-30T18:35:38.957Z] [INFO] Running ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:35:45.447Z] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.813 s -- in ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:35:45.447Z] [INFO] Running ma.uca.code212.ApplicationTest
+[2026-12-30T18:35:45.447Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in ma.uca.code212.ApplicationTest
+[2026-12-30T18:35:45.447Z] [INFO]
+[2026-12-30T18:35:45.447Z] [INFO] Results:
+[2026-12-30T18:35:45.447Z] [INFO]
+[2026-12-30T18:35:45.447Z] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-30T18:35:45.447Z] [INFO]
+[2026-12-30T18:35:45.447Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:35:45.447Z] [INFO] BUILD SUCCESS
+[2026-12-30T18:35:45.447Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:35:45.447Z] [INFO] Total time:  17.790 s
+[2026-12-30T18:35:45.447Z] [INFO] Finished at: 2026-12-30T18:35:45Z
+[2026-12-30T18:35:45.447Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] junit
+[2026-12-30T18:35:45.481Z] Recording test results
+[2026-12-30T18:35:45.528Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Vérification Pact fournisseur)
+[Pipeline] sh
+[2026-12-30T18:35:45.923Z] + mvn -B -Dpact.test.omitCommit=false failsafe:integration-test failsafe:verify
+[2026-12-30T18:35:50.049Z] [INFO] Scanning for projects...
+[2026-12-30T18:35:50.049Z] [INFO]
+[2026-12-30T18:35:50.050Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:35:50.050Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:35:50.050Z] [INFO]   from pom.xml
+[2026-12-30T18:35:50.050Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:35:51.914Z] [INFO]
+[2026-12-30T18:35:51.914Z] [INFO] --- failsafe:3.5.2:integration-test (default-cli) @ code212-projets ---
+[2026-12-30T18:35:52.465Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-30T18:35:52.465Z] [INFO]
+[2026-12-30T18:35:52.465Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:35:52.465Z] [INFO]  T E S T S
+[2026-12-30T18:35:52.465Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:35:54.327Z] [INFO] Running ma.uca.code212.BuildResultProviderPactIT
+[2026-12-30T18:35:54.327Z] SLF4J: No SLF4J providers were found.
+[2026-12-30T18:35:54.327Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-30T18:35:54.327Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-30T18:35:56.194Z]
+[2026-12-30T18:35:56.194Z] Verifying a pact between code212-projets and build-result-provider
+[2026-12-30T18:35:56.194Z]   [Using File target/pacts/code212-projets-build-result-provider.json]
+[2026-12-30T18:35:56.194Z]   Given a build result exists
+[2026-12-30T18:35:56.194Z]   a request for a build result
+[2026-12-30T18:35:56.194Z]
+[2026-12-30T18:35:56.194Z]   Comments:
+[2026-12-30T18:35:56.194Z]
+[2026-12-30T18:35:57.108Z]     returns a response which
+[2026-12-30T18:35:57.108Z]       has status code 200 (OK)
+[2026-12-30T18:35:57.108Z]       has a matching body (OK)
+[2026-12-30T18:35:57.659Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.130 s -- in ma.uca.code212.BuildResultProviderPactIT
+[2026-12-30T18:35:57.659Z] [INFO]
+[2026-12-30T18:35:57.659Z] [INFO] Results:
+[2026-12-30T18:35:57.659Z] [INFO]
+[2026-12-30T18:35:57.659Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-30T18:35:57.659Z] [INFO]
+[2026-12-30T18:35:57.659Z] [INFO]
+[2026-12-30T18:35:57.659Z] [INFO] --- failsafe:3.5.2:verify (default-cli) @ code212-projets ---
+[2026-12-30T18:35:57.659Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:35:57.659Z] [INFO] BUILD SUCCESS
+[2026-12-30T18:35:57.659Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:35:57.659Z] [INFO] Total time:  8.364 s
+[2026-12-30T18:35:57.659Z] [INFO] Finished at: 2026-12-30T18:35:57Z
+[2026-12-30T18:35:57.659Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] junit
+[2026-12-30T18:35:57.710Z] Recording test results
+[2026-12-30T18:35:57.739Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Packaging et couverture)
+[Pipeline] sh
+[2026-12-30T18:35:58.174Z] + mvn -B -DskipTests -DskipITs verify
+[2026-12-30T18:36:02.314Z] [INFO] Scanning for projects...
+[2026-12-30T18:36:02.314Z] [INFO]
+[2026-12-30T18:36:02.314Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:36:02.314Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:36:02.314Z] [INFO]   from pom.xml
+[2026-12-30T18:36:02.314Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:36:04.803Z] [INFO]
+[2026-12-30T18:36:04.803Z] [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ code212-projets ---
+[2026-12-30T18:36:05.054Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/jacoco.exec
+[2026-12-30T18:36:05.054Z] [INFO]
+[2026-12-30T18:36:05.054Z] [INFO] --- resources:3.4.0:resources (default-resources) @ code212-projets ---
+[2026-12-30T18:36:05.054Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/main/resources
+[2026-12-30T18:36:05.054Z] [INFO]
+[2026-12-30T18:36:05.054Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ code212-projets ---
+[2026-12-30T18:36:05.605Z] [INFO] Nothing to compile - all classes are up to date.
+[2026-12-30T18:36:05.605Z] [INFO]
+[2026-12-30T18:36:05.605Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ code212-projets ---
+[2026-12-30T18:36:05.605Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/test/resources
+[2026-12-30T18:36:05.605Z] [INFO]
+[2026-12-30T18:36:05.605Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ code212-projets ---
+[2026-12-30T18:36:05.605Z] [INFO] Nothing to compile - all classes are up to date.
+[2026-12-30T18:36:05.605Z] [INFO]
+[2026-12-30T18:36:05.605Z] [INFO] --- surefire:3.5.2:test (default-test) @ code212-projets ---
+[2026-12-30T18:36:05.856Z] [INFO] Tests are skipped.
+[2026-12-30T18:36:05.856Z] [INFO]
+[2026-12-30T18:36:05.856Z] [INFO] --- jar:3.4.2:jar (default-jar) @ code212-projets ---
+[2026-12-30T18:36:06.407Z] [INFO] Building jar: /var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/code212-projets-1.0.0.jar
+[2026-12-30T18:36:06.407Z] [INFO]
+[2026-12-30T18:36:06.407Z] [INFO] --- failsafe:3.5.2:integration-test (default) @ code212-projets ---
+[2026-12-30T18:36:06.658Z] [INFO] Tests are skipped.
+[2026-12-30T18:36:06.658Z] [INFO]
+[2026-12-30T18:36:06.658Z] [INFO] --- jacoco:0.8.16:report (report) @ code212-projets ---
+[2026-12-30T18:36:06.658Z] [INFO] Loading execution data file /var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/jacoco.exec
+[2026-12-30T18:36:06.911Z] [INFO] Analyzed bundle 'code212-projets' with 1 classes
+[2026-12-30T18:36:07.164Z] [INFO]
+[2026-12-30T18:36:07.164Z] [INFO] --- failsafe:3.5.2:verify (default) @ code212-projets ---
+[2026-12-30T18:36:07.164Z] [INFO] Tests are skipped.
+[2026-12-30T18:36:07.164Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:36:07.164Z] [INFO] BUILD SUCCESS
+[2026-12-30T18:36:07.164Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:36:07.164Z] [INFO] Total time:  5.256 s
+[2026-12-30T18:36:07.164Z] [INFO] Finished at: 2026-12-30T18:36:07Z
+[2026-12-30T18:36:07.164Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] recordCoverage
+[2026-12-30T18:36:07.456Z] [Coverage] Recording coverage results
+[2026-12-30T18:36:07.456Z] [Coverage] Creating parser for JaCoCo Coverage Reports
+[2026-12-30T18:36:07.456Z] [Coverage] Searching for all files in '/var/jenkins_home/workspace/code212-projets_chantier-02-pact' that match the pattern 'target/site/jacoco/jacoco.xml'
+[2026-12-30T18:36:07.456Z] [Coverage] Traversing of symbolic links: enabled
+[2026-12-30T18:36:07.456Z] [Coverage] -> found 1 file
+[2026-12-30T18:36:07.456Z] [Coverage] Successfully parsed file '/var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/site/jacoco/jacoco.xml'
+[2026-12-30T18:36:07.456Z] [Coverage] Module Coverage: 100.00% (1/1)
+[2026-12-30T18:36:07.456Z] [Coverage] Package Coverage: 100.00% (1/1)
+[2026-12-30T18:36:07.456Z] [Coverage] File Coverage: 100.00% (1/1)
+[2026-12-30T18:36:07.456Z] [Coverage] Class Coverage: 100.00% (1/1)
+[2026-12-30T18:36:07.456Z] [Coverage] Method Coverage: 100.00% (3/3)
+[2026-12-30T18:36:07.456Z] [Coverage] Line Coverage: 100.00% (20/20)
+[2026-12-30T18:36:07.456Z] [Coverage] Branch Coverage: 83.33% (5/6)
+[2026-12-30T18:36:07.456Z] [Coverage] Instruction Coverage: 97.67% (84/86)
+[2026-12-30T18:36:07.456Z] [Coverage] Lines of Code: 20
+[2026-12-30T18:36:07.456Z] [Coverage] Cyclomatic Complexity: 6
+[2026-12-30T18:36:07.456Z] [Coverage] Successfully processed file 'target/site/jacoco/jacoco.xml'
+[2026-12-30T18:36:07.459Z] [Coverage] Resolving source code files...
+[2026-12-30T18:36:07.459Z] [Coverage] Searching for source code files in '/var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/main/java'
+[2026-12-30T18:36:07.459Z] [Coverage] -> resolved absolute paths for all 1 source files
+[2026-12-30T18:36:07.459Z] [Coverage] Making paths of 1 source code files relative to workspace root...
+[2026-12-30T18:36:07.529Z] [Checks API] No suitable checks publisher found.
+[2026-12-30T18:36:07.529Z] [Coverage] Obtaining result action of reference build
+[2026-12-30T18:36:07.529Z] [Coverage] Reference build recorder is not configured
+[2026-12-30T18:36:07.529Z] [Coverage] -> Found no reference build
+[2026-12-30T18:36:07.529Z] [Coverage] Evaluating quality gates
+[2026-12-30T18:36:07.529Z] [Coverage] -> All quality gates have been passed
+[2026-12-30T18:36:07.529Z] [Coverage] -> Details for each quality gate:
+[2026-12-30T18:36:07.529Z] [Coverage]    - [Whole project - Line Coverage]: ≪Success≫ - (Actual value: 100.00%, Quality gate: 60.00)
+[2026-12-30T18:36:07.529Z] [Coverage]    - [Whole project - Branch Coverage]: ≪Success≫ - (Actual value: 83.33%, Quality gate: 60.00)
+[2026-12-30T18:36:07.529Z] [Coverage] Storing source code files...
+[2026-12-30T18:36:07.529Z] [Coverage] Storing 1 source code files for 'coverage:coverage' (0 already stored)
+[2026-12-30T18:36:07.529Z] [Coverage] -> 1 files transferred, 0 already stored, 0 not found, 0 not permitted, 0 skipped
+[2026-12-30T18:36:07.529Z] [Coverage] Deleted 1 source code files of build #1
+[2026-12-30T18:36:07.529Z] [Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compatibilité JDK)
+[Pipeline] parallel
+[Pipeline] { (Branch: JDK 17)
+[Pipeline] { (Branch: JDK 21)
+[Pipeline] stage
+[Pipeline] { (JDK 17)
+[Pipeline] stage
+[Pipeline] { (JDK 21)
+[Pipeline] node
+[Pipeline] node
+[2026-12-30T18:36:07.866Z] Running on Jenkins in /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2
+[2026-12-30T18:36:07.892Z] Running on Jenkins in /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3
+[Pipeline] {
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[2026-12-30T18:36:08.826Z] + docker image inspect -f . maven:3.9.16-eclipse-temurin-17
+[2026-12-30T18:36:08.827Z] .
+[Pipeline] }
+[2026-12-30T18:36:08.962Z] + docker image inspect -f . maven:3.9.16-eclipse-temurin-21
+[2026-12-30T18:36:08.965Z] .
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+[2026-12-30T18:36:09.413Z] Jenkins seems to be running inside container 8a62c3f72fdb0153d046bce3d0fce8af3591e843f795b778c8ac4bdaf38be1c9
+[2026-12-30T18:36:09.495Z] Docker daemon runs rootless, so not passing -u 1000:1000
+[2026-12-30T18:36:09.517Z] $ docker run -t -d -w /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2 --volumes-from 8a62c3f72fdb0153d046bce3d0fce8af3591e843f795b778c8ac4bdaf38be1c9 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -u 1000:1000 maven:3.9.16-eclipse-temurin-17 cat
+[2026-12-30T18:36:09.797Z] $ docker top 3491a1f74350e51b964cd4048f055a591e4f734ef6b52f8395666cd8ae58e590 -eo pid,comm
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+[2026-12-30T18:36:09.946Z] Jenkins seems to be running inside container 8a62c3f72fdb0153d046bce3d0fce8af3591e843f795b778c8ac4bdaf38be1c9
+[2026-12-30T18:36:10.033Z] Docker daemon runs rootless, so not passing -u 1000:1000
+[2026-12-30T18:36:10.055Z] $ docker run -t -d -w /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3 --volumes-from 8a62c3f72fdb0153d046bce3d0fce8af3591e843f795b778c8ac4bdaf38be1c9 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -u 1000:1000 maven:3.9.16-eclipse-temurin-21 cat
+[2026-12-30T18:36:10.337Z] $ docker top 91981a1167a812ba827e9ec550b5aa141cbaa2b225e96fb2a78aa9b987b55cfe -eo pid,comm
+[Pipeline] {
+[Pipeline] checkout
+[2026-12-30T18:36:10.468Z] The recommended git tool is: NONE
+[2026-12-30T18:36:10.468Z] using credential github-token
+[2026-12-30T18:36:10.479Z] Warning: JENKINS-30600: special launcher org.jenkinsci.plugins.docker.workflow.WithContainerStep$Decorator$1@56f2bdc7; decorates hudson.Launcher$LocalLauncher@33076a4c will be ignored (a typical symptom is the Git executable not being run inside a designated container)
+[2026-12-30T18:36:10.479Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2/.git # timeout=10
+[2026-12-30T18:36:10.490Z] Fetching changes from the remote Git repository
+[2026-12-30T18:36:10.496Z]  > git config remote.origin.url https://github.com/AyoubTRD/code212-projets.git # timeout=10
+[Pipeline] checkout
+[2026-12-30T18:36:10.542Z] The recommended git tool is: NONE
+[2026-12-30T18:36:10.542Z] using credential github-token
+[2026-12-30T18:36:10.544Z] Fetching without tags
+[2026-12-30T18:36:10.544Z] Fetching upstream changes from https://github.com/AyoubTRD/code212-projets.git
+[2026-12-30T18:36:10.544Z]  > git --version # timeout=10
+[2026-12-30T18:36:10.559Z] Warning: JENKINS-30600: special launcher org.jenkinsci.plugins.docker.workflow.WithContainerStep$Decorator$1@13bc4038; decorates hudson.Launcher$LocalLauncher@1d7bbc3f will be ignored (a typical symptom is the Git executable not being run inside a designated container)
+[2026-12-30T18:36:10.559Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3/.git # timeout=10
+[2026-12-30T18:36:10.562Z]  > git --version # 'git version 2.47.3'
+[2026-12-30T18:36:10.562Z] using GIT_ASKPASS to set credentials Jeton GitHub limité au dépôt code212-projets
+[2026-12-30T18:36:10.575Z] Fetching changes from the remote Git repository
+[2026-12-30T18:36:10.580Z]  > git config remote.origin.url https://github.com/AyoubTRD/code212-projets.git # timeout=10
+[2026-12-30T18:36:10.586Z]  > git fetch --no-tags --force --progress -- https://github.com/AyoubTRD/code212-projets.git +refs/heads/chantier-02-pact:refs/remotes/origin/chantier-02-pact # timeout=10
+[2026-12-30T18:36:10.603Z] Fetching without tags
+[2026-12-30T18:36:10.603Z] Fetching upstream changes from https://github.com/AyoubTRD/code212-projets.git
+[2026-12-30T18:36:10.603Z]  > git --version # timeout=10
+[2026-12-30T18:36:10.619Z]  > git --version # 'git version 2.47.3'
+[2026-12-30T18:36:10.619Z] using GIT_ASKPASS to set credentials Jeton GitHub limité au dépôt code212-projets
+[2026-12-30T18:36:10.636Z]  > git fetch --no-tags --force --progress -- https://github.com/AyoubTRD/code212-projets.git +refs/heads/chantier-02-pact:refs/remotes/origin/chantier-02-pact # timeout=10
+[2026-12-30T18:36:10.939Z] Checking out Revision d89b204fef78ff78b75031b051e40688146763b8 (chantier-02-pact)
+[2026-12-30T18:36:10.939Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-30T18:36:10.949Z]  > git checkout -f d89b204fef78ff78b75031b051e40688146763b8 # timeout=10
+[2026-12-30T18:36:10.956Z] Checking out Revision d89b204fef78ff78b75031b051e40688146763b8 (chantier-02-pact)
+[2026-12-30T18:36:10.957Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-30T18:36:10.965Z]  > git checkout -f d89b204fef78ff78b75031b051e40688146763b8 # timeout=10
+[2026-12-30T18:36:10.974Z] Commit message: "ci: add opt-in Pact failure demonstration"
+[2026-12-30T18:36:10.991Z] Commit message: "ci: add opt-in Pact failure demonstration"
+[Pipeline] sh
+[Pipeline] sh
+[2026-12-30T18:36:11.987Z] + git rev-parse HEAD
+[2026-12-30T18:36:11.987Z] + test d89b204fef78ff78b75031b051e40688146763b8 = d89b204fef78ff78b75031b051e40688146763b8
+[2026-12-30T18:36:11.987Z] + echo Commit d89b204fef78ff78b75031b051e40688146763b8 dans /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3
+[2026-12-30T18:36:11.987Z] Commit d89b204fef78ff78b75031b051e40688146763b8 dans /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3
+[2026-12-30T18:36:11.987Z] + java -version
+[2026-12-30T18:36:12.067Z] + git rev-parse HEAD
+[2026-12-30T18:36:12.067Z] + test d89b204fef78ff78b75031b051e40688146763b8 = d89b204fef78ff78b75031b051e40688146763b8
+[2026-12-30T18:36:12.067Z] + echo Commit d89b204fef78ff78b75031b051e40688146763b8 dans /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2
+[2026-12-30T18:36:12.067Z] Commit d89b204fef78ff78b75031b051e40688146763b8 dans /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2
+[2026-12-30T18:36:12.067Z] + java -version
+[2026-12-30T18:36:12.239Z] openjdk version "21.0.12.1" 2026-08-18 LTS
+[2026-12-30T18:36:12.239Z] OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+[2026-12-30T18:36:12.239Z] OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)
+[2026-12-30T18:36:12.239Z] + mvn -version
+[2026-12-30T18:36:12.318Z] openjdk version "17.0.20.1" 2026-08-18
+[2026-12-30T18:36:12.318Z] OpenJDK Runtime Environment Temurin-17.0.20.1+1 (build 17.0.20.1+1)
+[2026-12-30T18:36:12.318Z] OpenJDK 64-Bit Server VM Temurin-17.0.20.1+1 (build 17.0.20.1+1, mixed mode, sharing)
+[2026-12-30T18:36:12.318Z] + mvn -version
+[2026-12-30T18:36:13.583Z] Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+[2026-12-30T18:36:13.583Z] Maven home: /usr/share/maven
+[2026-12-30T18:36:13.583Z] Java version: 21.0.12.1, vendor: Eclipse Adoptium, runtime: /opt/java/openjdk
+[2026-12-30T18:36:13.583Z] Default locale: en_US, platform encoding: UTF-8
+[2026-12-30T18:36:13.583Z] OS name: "linux", version: "7.0.0-1020-oracle", arch: "aarch64", family: "unix"
+[Pipeline] sh
+[2026-12-30T18:36:13.661Z] Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+[2026-12-30T18:36:13.662Z] Maven home: /usr/share/maven
+[2026-12-30T18:36:13.662Z] Java version: 17.0.20.1, vendor: Eclipse Adoptium, runtime: /opt/java/openjdk
+[2026-12-30T18:36:13.662Z] Default locale: en_US, platform encoding: UTF-8
+[2026-12-30T18:36:13.662Z] OS name: "linux", version: "7.0.0-1020-oracle", arch: "aarch64", family: "unix"
+[Pipeline] sh
+[2026-12-30T18:36:13.872Z] + mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk21 clean test
+[2026-12-30T18:36:13.980Z] + mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk17 clean test
+[2026-12-30T18:36:21.906Z] [INFO] Scanning for projects...
+[2026-12-30T18:36:22.010Z] [INFO] Scanning for projects...
+[2026-12-30T18:36:22.161Z] [INFO]
+[2026-12-30T18:36:22.161Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:36:22.161Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:36:22.161Z] [INFO]   from pom.xml
+[2026-12-30T18:36:22.161Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:36:22.561Z] [INFO]
+[2026-12-30T18:36:22.561Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:36:22.561Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:36:22.561Z] [INFO]   from pom.xml
+[2026-12-30T18:36:22.561Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:36:28.645Z] [INFO]
+[2026-12-30T18:36:28.645Z] [INFO] --- clean:3.2.0:clean (default-clean) @ code212-projets ---
+[2026-12-30T18:36:28.905Z] [INFO] Deleting /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3/target
+[2026-12-30T18:36:28.905Z] [INFO]
+[2026-12-30T18:36:28.905Z] [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ code212-projets ---
+[2026-12-30T18:36:29.043Z] [INFO]
+[2026-12-30T18:36:29.043Z] [INFO] --- clean:3.2.0:clean (default-clean) @ code212-projets ---
+[2026-12-30T18:36:29.594Z] [INFO] Deleting /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2/target
+[2026-12-30T18:36:29.594Z] [INFO]
+[2026-12-30T18:36:29.594Z] [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ code212-projets ---
+[2026-12-30T18:36:29.817Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2-jdk21/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/code212-projets_chantier-02-pact@3/target/jacoco.exec
+[2026-12-30T18:36:29.817Z] [INFO]
+[2026-12-30T18:36:29.817Z] [INFO] --- resources:3.4.0:resources (default-resources) @ code212-projets ---
+[2026-12-30T18:36:30.144Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2-jdk17/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/code212-projets_chantier-02-pact@2/target/jacoco.exec
+[2026-12-30T18:36:30.144Z] [INFO]
+[2026-12-30T18:36:30.144Z] [INFO] --- resources:3.4.0:resources (default-resources) @ code212-projets ---
+[2026-12-30T18:36:30.368Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3/src/main/resources
+[2026-12-30T18:36:30.368Z] [INFO]
+[2026-12-30T18:36:30.368Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ code212-projets ---
+[2026-12-30T18:36:31.073Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2/src/main/resources
+[2026-12-30T18:36:31.073Z] [INFO]
+[2026-12-30T18:36:31.073Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ code212-projets ---
+[2026-12-30T18:36:31.282Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-30T18:36:31.282Z] [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[2026-12-30T18:36:32.423Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-30T18:36:32.423Z] [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[2026-12-30T18:36:35.413Z] [INFO]
+[2026-12-30T18:36:35.413Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ code212-projets ---
+[2026-12-30T18:36:35.413Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact@3/src/test/resources
+[2026-12-30T18:36:35.413Z] [INFO]
+[2026-12-30T18:36:35.413Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ code212-projets ---
+[2026-12-30T18:36:35.413Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-30T18:36:35.413Z] [INFO] Compiling 5 source files with javac [debug release 17] to target/test-classes
+[2026-12-30T18:36:35.652Z] [INFO]
+[2026-12-30T18:36:35.652Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ code212-projets ---
+[2026-12-30T18:36:35.652Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact@2/src/test/resources
+[2026-12-30T18:36:35.652Z] [INFO]
+[2026-12-30T18:36:35.652Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ code212-projets ---
+[2026-12-30T18:36:35.652Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-30T18:36:35.652Z] [INFO] Compiling 5 source files with javac [debug release 17] to target/test-classes
+[2026-12-30T18:36:38.652Z] [INFO]
+[2026-12-30T18:36:38.652Z] [INFO] --- surefire:3.5.2:test (default-test) @ code212-projets ---
+[2026-12-30T18:36:39.563Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-30T18:36:39.563Z] [INFO]
+[2026-12-30T18:36:39.563Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:36:39.563Z] [INFO]  T E S T S
+[2026-12-30T18:36:39.563Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:36:39.779Z] [INFO]
+[2026-12-30T18:36:39.779Z] [INFO] --- surefire:3.5.2:test (default-test) @ code212-projets ---
+[2026-12-30T18:36:40.329Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-30T18:36:40.880Z] [INFO]
+[2026-12-30T18:36:40.880Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:36:40.880Z] [INFO]  T E S T S
+[2026-12-30T18:36:40.880Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:36:46.049Z] SLF4J: No SLF4J providers were found.
+[2026-12-30T18:36:46.049Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-30T18:36:46.049Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-30T18:36:47.915Z] [INFO] Running ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:36:48.906Z] SLF4J: No SLF4J providers were found.
+[2026-12-30T18:36:48.906Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-30T18:36:48.906Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-30T18:36:48.906Z] [INFO] Running ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:37:02.680Z] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.48 s -- in ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:37:02.680Z] [INFO] Running ma.uca.code212.ApplicationTest
+[2026-12-30T18:37:02.680Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.305 s -- in ma.uca.code212.ApplicationTest
+[2026-12-30T18:37:02.680Z] [INFO]
+[2026-12-30T18:37:02.680Z] [INFO] Results:
+[2026-12-30T18:37:02.680Z] [INFO]
+[2026-12-30T18:37:02.680Z] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-30T18:37:02.680Z] [INFO]
+[2026-12-30T18:37:02.680Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:37:02.680Z] [INFO] BUILD SUCCESS
+[2026-12-30T18:37:02.680Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:37:02.680Z] [INFO] Total time:  40.238 s
+[2026-12-30T18:37:02.680Z] [INFO] Finished at: 2026-12-30T18:37:01Z
+[2026-12-30T18:37:02.680Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] junit
+[2026-12-30T18:37:02.738Z] Recording test results
+[2026-12-30T18:37:02.908Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[2026-12-30T18:37:02.981Z] $ docker stop -t 1 91981a1167a812ba827e9ec550b5aa141cbaa2b225e96fb2a78aa9b987b55cfe
+[2026-12-30T18:37:03.669Z] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.59 s -- in ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:37:03.669Z] [INFO] Running ma.uca.code212.ApplicationTest
+[2026-12-30T18:37:03.669Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.244 s -- in ma.uca.code212.ApplicationTest
+[2026-12-30T18:37:03.669Z] [INFO]
+[2026-12-30T18:37:03.669Z] [INFO] Results:
+[2026-12-30T18:37:03.669Z] [INFO]
+[2026-12-30T18:37:03.669Z] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-30T18:37:03.669Z] [INFO]
+[2026-12-30T18:37:03.669Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:37:03.669Z] [INFO] BUILD SUCCESS
+[2026-12-30T18:37:03.669Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:37:03.669Z] [INFO] Total time:  41.801 s
+[2026-12-30T18:37:03.669Z] [INFO] Finished at: 2026-12-30T18:37:03Z
+[2026-12-30T18:37:03.669Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:37:04.204Z] $ docker rm -f --volumes 91981a1167a812ba827e9ec550b5aa141cbaa2b225e96fb2a78aa9b987b55cfe
+[Pipeline] // withDockerContainer
+[Pipeline] }
+Post stage
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] junit
+[2026-12-30T18:37:04.650Z] Recording test results
+[2026-12-30T18:37:04.680Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[2026-12-30T18:37:04.721Z] $ docker stop -t 1 3491a1f74350e51b964cd4048f055a591e4f734ef6b52f8395666cd8ae58e590
+[2026-12-30T18:37:05.867Z] $ docker rm -f --volumes 3491a1f74350e51b964cd4048f055a591e4f734ef6b52f8395666cd8ae58e590
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Analyse SonarQube)
+Stage "Analyse SonarQube" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality Gate)
+Stage "Quality Gate" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archivage du JAR)
+[Pipeline] sh
+[2026-12-30T18:37:06.742Z] + sha256sum target/code212-projets-1.0.0.jar
+[2026-12-30T18:37:06.742Z] + tee code212-projets.sha256
+[2026-12-30T18:37:06.742Z] 5057a30ce048cca7719368b9e10ed3d6b842de08830ec582fafa5b24fd8221c1  target/code212-projets-1.0.0.jar
+[Pipeline] archiveArtifacts
+[2026-12-30T18:37:06.771Z] Archiving artifacts
+[2026-12-30T18:37:06.773Z] Recording fingerprints
+[Pipeline] stash
+[2026-12-30T18:37:06.827Z] Stashed 2 file(s)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approbation)
+[Pipeline] timeout
+[2026-12-30T18:37:07.049Z] Timeout set to expire in 5 min 0 sec
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // timeout
+Stage "Approbation" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promotion du JAR)
+Stage "Promotion du JAR" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] End of Pipeline
+
+GitHub has been notified of this commit’s build result
+
+Finished: SUCCESS
