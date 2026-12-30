@@ -27,14 +27,33 @@ pipeline {
                     }
                 }
 
-                stage('Vérification Maven') {
+                stage('Tests unitaires et contrat consommateur') {
                     steps {
-                        sh 'mvn -B clean verify'
+                        sh 'mvn -B clean test'
                     }
                     post {
                         always {
                             junit 'target/surefire-reports/TEST-*.xml'
                         }
+                    }
+                }
+
+                stage('Vérification Pact fournisseur') {
+                    steps {
+                        sh 'mvn -B failsafe:integration-test failsafe:verify'
+                    }
+                    post {
+                        always {
+                            junit 'target/failsafe-reports/TEST-*.xml'
+                        }
+                    }
+                }
+
+                stage('Packaging et couverture') {
+                    steps {
+                        sh 'mvn -B -DskipTests -DskipITs verify'
+                    }
+                    post {
                         success {
                             recordCoverage(
                                 tools: [[parser: 'JACOCO', pattern: 'target/site/jacoco/jacoco.xml']],
@@ -154,6 +173,7 @@ boolean analyseSonarAutorisee() {
     return env.BRANCH_NAME == 'main'
 }
 
+// Les branches JDK n'exécutent que Surefire : Failsafe (dont Pact provider et Testcontainers) reste sur l'agent Linux.
 // Chaque JDK a son workspace (alloué par Jenkins) et son dépôt Maven, pour ne rien partager en parallèle.
 void verifierAvecJdk(String jdk) {
     checkout scm
@@ -163,5 +183,5 @@ void verifierAvecJdk(String jdk) {
         java -version
         mvn -version
     '''
-    sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean verify"
+    sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean test"
 }
