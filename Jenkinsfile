@@ -8,6 +8,14 @@ pipeline {
         timestamps()
     }
 
+    parameters {
+        booleanParam(
+            name: 'PACT_DEMO_OMIT_COMMIT',
+            defaultValue: false,
+            description: 'Demo only: omit commit from the test provider so Pact must block promotion.'
+        )
+    }
+
     environment {
         JAR = 'target/code212-projets-1.0.0.jar'
         PORT_DEMO = '8212'
@@ -40,7 +48,7 @@ pipeline {
 
                 stage('Vérification Pact fournisseur') {
                     steps {
-                        sh 'mvn -B failsafe:integration-test failsafe:verify'
+                        sh "mvn -B -Dpact.test.omitCommit=${params.PACT_DEMO_OMIT_COMMIT} failsafe:integration-test failsafe:verify"
                     }
                     post {
                         always {

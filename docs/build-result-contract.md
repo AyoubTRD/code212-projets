@@ -35,3 +35,17 @@ The provider may be a small HTTP server used only by tests, as allowed by the as
 1. Is `/build-result` the agreed path, or should the interaction identify a project/revision in its path or query?
 2. Should `buildNumber` be a JSON integer, or a string matching Jenkins' `BUILD_NUMBER` environment variable?
 3. Does A's submission model have a preferred method/interface for applying a build result and rejecting a mismatched SHA?
+
+## Local red/green reproduction
+
+The test provider has a demo-only switch for the missing-field case. From a clean checkout, run these commands in order:
+
+```sh
+mvn -B clean test
+mvn -B -Dpact.test.omitCommit=true failsafe:integration-test failsafe:verify
+mvn -B failsafe:integration-test failsafe:verify
+```
+
+The second command is expected to fail with `Actual map is missing ... commit`; the third should pass after the provider returns the field again. Jenkins exposes the same switch as the default-off `PACT_DEMO_OMIT_COMMIT` parameter. A build with it enabled should fail in provider verification before packaging, approval or promotion.
+
+The mismatched-SHA check currently exercises the test-side consumer adapter because A's submission model is not present on this branch. Move or repeat that assertion at A's domain seam when the model becomes available.

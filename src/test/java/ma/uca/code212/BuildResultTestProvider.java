@@ -10,6 +10,9 @@ final class BuildResultTestProvider implements AutoCloseable {
     private static final String RESPONSE = """
         {"commit":"0123456789abcdef0123456789abcdef01234567","buildNumber":14,"passed":true}
         """;
+    private static final String RESPONSE_WITHOUT_COMMIT = """
+        {"buildNumber":14,"passed":true}
+        """;
 
     private final HttpServer server;
 
@@ -21,9 +24,12 @@ final class BuildResultTestProvider implements AutoCloseable {
                 if (status == 405) {
                     exchange.getResponseHeaders().set("Allow", "GET");
                 }
-                byte[] body = (status == 200 ? RESPONSE : "Method not allowed\n")
-                    .getBytes(StandardCharsets.UTF_8);
-                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                String response = Boolean.getBoolean("pact.test.omitCommit")
+                    ? RESPONSE_WITHOUT_COMMIT : RESPONSE;
+                String content = status == 200 ? response : "Method not allowed\n";
+                byte[] body = content.getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", status == 200
+                    ? "application/json" : "text/plain; charset=UTF-8");
                 exchange.sendResponseHeaders(status, body.length);
                 exchange.getResponseBody().write(body);
             }
