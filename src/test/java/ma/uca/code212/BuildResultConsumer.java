@@ -6,6 +6,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Objects;
 
 /** Test-side consumer adapter for the simulated build-result provider. */
 final class BuildResultConsumer {
@@ -18,7 +19,16 @@ final class BuildResultConsumer {
         this.provider = provider;
     }
 
-    BuildResult getBuildResult() throws IOException, InterruptedException {
+    BuildResult getBuildResultForSubmission(String submittedCommit)
+        throws IOException, InterruptedException {
+        var result = getBuildResult();
+        if (!Objects.equals(submittedCommit, result.commit())) {
+            throw new IllegalStateException("Build result commit does not match submission commit");
+        }
+        return result;
+    }
+
+    private BuildResult getBuildResult() throws IOException, InterruptedException {
         var request = HttpRequest.newBuilder(provider.resolve("/build-result")).GET().build();
         var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200) {

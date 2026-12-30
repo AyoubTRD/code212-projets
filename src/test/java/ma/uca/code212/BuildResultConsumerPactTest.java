@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ExtendWith(PactConsumerTestExt.class)
@@ -39,10 +40,21 @@ class BuildResultConsumerPactTest {
 
     @Test
     void consumerReadsTheContractedBuildResult(MockServer mockServer) throws Exception {
-        var result = new BuildResultConsumer(URI.create(mockServer.getUrl())).getBuildResult();
+        var result = new BuildResultConsumer(URI.create(mockServer.getUrl()))
+            .getBuildResultForSubmission(COMMIT);
 
         assertEquals(COMMIT, result.commit());
         assertEquals(BUILD_NUMBER, result.buildNumber());
         assertTrue(result.passed());
+    }
+
+    @Test
+    void consumerRejectsAResultForADifferentSubmissionSha(MockServer mockServer) throws Exception {
+        var consumer = new BuildResultConsumer(URI.create(mockServer.getUrl()));
+
+        var mismatch = assertThrows(IllegalStateException.class, () ->
+            consumer.getBuildResultForSubmission("ffffffffffffffffffffffffffffffffffffffff"));
+
+        assertTrue(mismatch.getMessage().contains("commit"));
     }
 }
