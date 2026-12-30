@@ -49,3 +49,5 @@ Le projet part du projet 1, sans kit de départ. Les éléments que l'énoncé d
 | Modèle des soumissions, ses tests JUnit et la démonstration V1/V2 | Ayoub |
 | Dockerfile de l'application | Ilyass |
 | CSV d'événements fictifs, avec V1 en échec et V2 livrée en 13 minutes | Radouane |
+
+[Chantier 03 — Publication et preuves](docs/provenance.md)
