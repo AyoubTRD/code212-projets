@@ -10,7 +10,7 @@ pipeline {
 
     environment {
         JAR = 'target/code212-projets-1.0.0.jar'
-        PORT_DEMO = '8212'
+        REGISTRE = 'ghcr.io/ayoubtrd/code212-projets'
     }
 
     stages {
@@ -92,7 +92,23 @@ pipeline {
                     steps {
                         sh 'sha256sum "$JAR" | tee code212-projets.sha256'
                         archiveArtifacts artifacts: "${JAR},code212-projets.sha256", fingerprint: true
-                        stash name: 'jar-valide', includes: "${JAR},code212-projets.sha256"
+                    }
+                }
+
+                stage('Image et provenance') {
+                    when { branch 'main' }
+                    steps {
+                        sh 'mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom'
+                        withDockerRegistry(url: 'https://ghcr.io', credentialsId: 'ghcr-code212') {
+                            sh 'bash livraison/publier.sh && bash livraison/tester.sh'
+                        }
+                        script { env.IMAGE_VALIDEE = readFile('target/image.txt').trim() }
+                        stash name: 'image-validee', includes: 'livraison/verifier.sh,target/image.txt'
+                    }
+                    post {
+                        always {
+                            archiveArtifacts artifacts: 'target/bom.json,target/provenance.json,target/image.txt,target/*.log', allowEmptyArchive: true, fingerprint: true
+                        }
                     }
                 }
             }
@@ -105,7 +121,7 @@ pipeline {
             }
             options { timeout(time: 5, unit: 'MINUTES') }
             input {
-                message 'Promouvoir le JAR validé par ce build ?'
+                message 'Promouvoir cette image vérifiée ?'
                 ok 'Promouvoir'
                 submitterParameter 'APPROBATEUR'
             }
@@ -114,7 +130,7 @@ pipeline {
             }
         }
 
-        stage('Promotion du JAR') {
+        stage('Promotion par digest') {
             when {
                 beforeAgent true
                 branch 'main'
@@ -122,28 +138,12 @@ pipeline {
             agent { label 'linux' }
             steps {
                 deleteDir()
-                unstash 'jar-valide'
-                sh label: 'Vérifier puis lancer le JAR', script: '''#!/bin/bash
-                    set -euo pipefail
-                    sha256sum -c code212-projets.sha256
-
-                    java -jar "$JAR" "$PORT_DEMO" > serveur.log 2>&1 &
-                    pid=$!
-                    trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; echo "Serveur $pid arrêté"' EXIT
-
-                    for essai in {1..20}; do
-                        sleep 1
-                        # Si le port est déjà pris, notre processus s'arrête : ne pas tester le serveur d'un autre.
-                        kill -0 "$pid" 2>/dev/null || { echo "Le serveur s'est arrêté"; cat serveur.log; exit 1; }
-                        statut=$(curl -s --max-time 2 -o health.txt -w '%{http_code}' "http://127.0.0.1:$PORT_DEMO/health" || true)
-                        echo "Essai $essai : HTTP $statut"
-                        if [ "$statut" = 200 ] && [ "$(cat health.txt)" = ok ]; then
-                            echo "GET /health : HTTP 200, contenu ok"
-                            exit 0
-                        fi
-                    done
-                    echo "Aucune réponse valide après 20 essais"; cat serveur.log; exit 1
-                '''
+                unstash 'image-validee'
+                withDockerRegistry(url: 'https://ghcr.io', credentialsId: 'ghcr-code212') {
+                    sh 'bash livraison/verifier.sh "$(cat target/image.txt)" "$IMAGE_VALIDEE" "$COMMIT_CONSTRUIT"'
+                }
+                writeFile file: 'promotion.txt', text: env.IMAGE_VALIDEE + '\n'
+                archiveArtifacts artifacts: 'promotion.txt', fingerprint: true
             }
         }
     }

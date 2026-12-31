@@ -1,0 +1,4 @@
+*
+!target/
+target/*
+!target/code212-projets-1.0.0.jar
