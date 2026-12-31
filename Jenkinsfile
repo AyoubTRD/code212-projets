@@ -8,6 +8,14 @@ pipeline {
         timestamps()
     }
 
+    parameters {
+        booleanParam(
+            name: 'PACT_DEMO_OMIT_COMMIT',
+            defaultValue: false,
+            description: 'Demo only: omit commit from the test provider so Pact must block promotion.'
+        )
+    }
+
     environment {
         JAR = 'target/code212-projets-1.0.0.jar'
         REGISTRE = 'ghcr.io/ayoubtrd/code212-projets'
@@ -27,14 +35,33 @@ pipeline {
                     }
                 }
 
-                stage('Vérification Maven') {
+                stage('Tests unitaires et contrat consommateur') {
                     steps {
-                        sh 'mvn -B clean verify'
+                        sh 'mvn -B clean test'
                     }
                     post {
                         always {
                             junit 'target/surefire-reports/TEST-*.xml'
                         }
+                    }
+                }
+
+                stage('Tests d\'intégration : Pact et PostgreSQL') {
+                    steps {
+                        sh "mvn -B -Dpact.test.omitCommit=${params.PACT_DEMO_OMIT_COMMIT} jacoco:prepare-agent failsafe:integration-test failsafe:verify"
+                    }
+                    post {
+                        always {
+                            junit 'target/failsafe-reports/TEST-*.xml'
+                        }
+                    }
+                }
+
+                stage('Packaging et couverture') {
+                    steps {
+                        sh 'mvn -B -DskipTests -DskipITs verify'
+                    }
+                    post {
                         success {
                             recordCoverage(
                                 tools: [[parser: 'JACOCO', pattern: 'target/site/jacoco/jacoco.xml']],
@@ -164,6 +191,7 @@ boolean analyseSonarAutorisee() {
     return env.BRANCH_NAME == 'main'
 }
 
+// Les étapes JDK n'exécutent que les tests unitaires : les tests d'intégration ont besoin de Docker.
 // Chaque JDK a son workspace et son dépôt Maven, pour ne rien partager en parallèle.
 // Le conteneur tourne sur l'exécuteur du build : en demander un second bloquerait tout quand plusieurs builds arrivent ensemble.
 // Avec Docker sans root, Jenkins ne fixe pas l'utilisateur : sans -u, Git refuserait le workspace.
@@ -178,7 +206,7 @@ void verifierAvecJdk(String jdk) {
                 mvn -version
             '''
             try {
-                sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean verify"
+                sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean test"
             } finally {
                 junit 'target/surefire-reports/TEST-*.xml'
             }
