@@ -2,7 +2,7 @@
 
 Suivi des versions soumises au Centre Code 212, du commit Git au Product Label.
 
-**État actuel : socle.** Le serveur n'expose que `/health`. Le reste arrive avec les chantiers. La base vient de [reservations-code212](https://github.com/AyoubTRD/reservations-code212) (projet 1, commit `5cd8bdf`).
+Le serveur expose `/health`. Le journal des soumissions s'utilise en ligne de commande. La base vient de [reservations-code212](https://github.com/AyoubTRD/reservations-code212) (projet 1, commit `5cd8bdf`).
 
 ## Démarrage
 
@@ -15,6 +15,18 @@ curl -fsS http://127.0.0.1:8080/health
 ```
 
 Jenkins de référence : https://jenkins-code212.ayoubtrd.com. Installation et scripts : voir [infra/README.md](infra/README.md).
+
+## Journal des soumissions
+
+Il garde l'état de chaque version dans PostgreSQL et ajoute chaque événement à un CSV, au format de [docs/decisions.md](docs/decisions.md). Il faut Docker et le JAR construit.
+
+```sh
+bash suivi/journal.sh          # liste des commandes
+bash suivi/journal.sh show     # état de chaque version
+bash suivi/demo.sh             # déroule V1, V2 et V3
+```
+
+La démonstration utilise de vrais commits, builds Jenkins et images de GHCR. Trois points sont simplifiés : un script transmet les résultats de Jenkins au journal, les commandes ne demandent pas d'identification, et l'échec de V3 est provoqué en lançant une autre image que celle approuvée. Si les images sont privées, se connecter d'abord avec `docker login ghcr.io`. Le résultat d'une exécution est dans [preuves/scenario-v1-v2-v3](preuves/scenario-v1-v2-v3).
 
 ## Chantiers
 

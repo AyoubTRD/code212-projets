@@ -4,6 +4,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import javax.sql.DataSource;
 
@@ -42,6 +44,19 @@ public final class SubmissionRepository {
             try (var row = query.executeQuery()) {
                 return row.next() ? Optional.of(read(row)) : Optional.empty();
             }
+        }
+    }
+
+    public List<Submission> findAll() throws SQLException {
+        try (var connection = dataSource.getConnection();
+             var query = connection.prepareStatement(
+                 "SELECT * FROM submission ORDER BY project, revision");
+             var rows = query.executeQuery()) {
+            var submissions = new ArrayList<Submission>();
+            while (rows.next()) {
+                submissions.add(read(rows));
+            }
+            return submissions;
         }
     }
 
