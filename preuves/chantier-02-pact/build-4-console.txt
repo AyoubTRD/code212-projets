@@ -1,0 +1,309 @@
+Started by user anass
+Connecting to https://api.github.com using AyoubTRD/****** (Jeton GitHub limité au dépôt code212-projets)
+Obtained Jenkinsfile from d89b204fef78ff78b75031b051e40688146763b8
+[Pipeline] Start of Pipeline
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Construction)
+[Pipeline] node
+[2026-12-30T18:54:02.807Z] Running on Jenkins in /var/jenkins_home/workspace/code212-projets_chantier-02-pact
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-30T18:54:02.932Z] The recommended git tool is: NONE
+[2026-12-30T18:54:02.933Z] using credential github-token
+[2026-12-30T18:54:02.942Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/code212-projets_chantier-02-pact/.git # timeout=10
+[2026-12-30T18:54:02.956Z] Fetching changes from the remote Git repository
+[2026-12-30T18:54:02.960Z]  > git config remote.origin.url https://github.com/AyoubTRD/code212-projets.git # timeout=10
+[2026-12-30T18:54:02.975Z] Fetching without tags
+[2026-12-30T18:54:02.975Z] Fetching upstream changes from https://github.com/AyoubTRD/code212-projets.git
+[2026-12-30T18:54:02.975Z]  > git --version # timeout=10
+[2026-12-30T18:54:02.985Z]  > git --version # 'git version 2.47.3'
+[2026-12-30T18:54:02.985Z] using GIT_ASKPASS to set credentials Jeton GitHub limité au dépôt code212-projets
+[2026-12-30T18:54:02.997Z]  > git fetch --no-tags --force --progress -- https://github.com/AyoubTRD/code212-projets.git +refs/heads/chantier-02-pact:refs/remotes/origin/chantier-02-pact # timeout=10
+[2026-12-30T18:54:03.178Z] Checking out Revision d89b204fef78ff78b75031b051e40688146763b8 (chantier-02-pact)
+[2026-12-30T18:54:03.178Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-30T18:54:03.183Z]  > git checkout -f d89b204fef78ff78b75031b051e40688146763b8 # timeout=10
+[2026-12-30T18:54:03.191Z] Commit message: "ci: add opt-in Pact failure demonstration"
+[2026-12-30T18:54:03.191Z]  > git rev-list --no-walk d89b204fef78ff78b75031b051e40688146763b8 # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-30T18:54:04.156Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tests unitaires et contrat consommateur)
+[Pipeline] sh
+[2026-12-30T18:54:04.631Z] + mvn -B clean test
+[2026-12-30T18:54:07.862Z] [INFO] Scanning for projects...
+[2026-12-30T18:54:08.112Z] [INFO]
+[2026-12-30T18:54:08.112Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:54:08.112Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:54:08.112Z] [INFO]   from pom.xml
+[2026-12-30T18:54:08.112Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:54:10.596Z] [INFO]
+[2026-12-30T18:54:10.596Z] [INFO] --- clean:3.2.0:clean (default-clean) @ code212-projets ---
+[2026-12-30T18:54:10.596Z] [INFO] Deleting /var/jenkins_home/workspace/code212-projets_chantier-02-pact/target
+[2026-12-30T18:54:10.596Z] [INFO]
+[2026-12-30T18:54:10.596Z] [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ code212-projets ---
+[2026-12-30T18:54:10.847Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/jacoco.exec
+[2026-12-30T18:54:10.847Z] [INFO]
+[2026-12-30T18:54:10.847Z] [INFO] --- resources:3.4.0:resources (default-resources) @ code212-projets ---
+[2026-12-30T18:54:11.097Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/main/resources
+[2026-12-30T18:54:11.097Z] [INFO]
+[2026-12-30T18:54:11.097Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ code212-projets ---
+[2026-12-30T18:54:11.347Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-30T18:54:11.347Z] [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[2026-12-30T18:54:13.211Z] [INFO]
+[2026-12-30T18:54:13.211Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ code212-projets ---
+[2026-12-30T18:54:13.211Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/code212-projets_chantier-02-pact/src/test/resources
+[2026-12-30T18:54:13.211Z] [INFO]
+[2026-12-30T18:54:13.211Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ code212-projets ---
+[2026-12-30T18:54:13.211Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-30T18:54:13.211Z] [INFO] Compiling 5 source files with javac [debug release 17] to target/test-classes
+[2026-12-30T18:54:14.562Z] [INFO]
+[2026-12-30T18:54:14.562Z] [INFO] --- surefire:3.5.2:test (default-test) @ code212-projets ---
+[2026-12-30T18:54:14.814Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-30T18:54:15.065Z] [INFO]
+[2026-12-30T18:54:15.065Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:54:15.065Z] [INFO]  T E S T S
+[2026-12-30T18:54:15.065Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:54:18.295Z] SLF4J: No SLF4J providers were found.
+[2026-12-30T18:54:18.295Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-30T18:54:18.295Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-30T18:54:18.295Z] [INFO] Running ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:54:24.781Z] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.730 s -- in ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-30T18:54:24.782Z] [INFO] Running ma.uca.code212.ApplicationTest
+[2026-12-30T18:54:24.782Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.255 s -- in ma.uca.code212.ApplicationTest
+[2026-12-30T18:54:24.782Z] [INFO]
+[2026-12-30T18:54:24.782Z] [INFO] Results:
+[2026-12-30T18:54:24.782Z] [INFO]
+[2026-12-30T18:54:24.782Z] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-30T18:54:24.782Z] [INFO]
+[2026-12-30T18:54:24.782Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:54:24.782Z] [INFO] BUILD SUCCESS
+[2026-12-30T18:54:24.782Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:54:24.782Z] [INFO] Total time:  16.924 s
+[2026-12-30T18:54:24.782Z] [INFO] Finished at: 2026-12-30T18:54:24Z
+[2026-12-30T18:54:24.782Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] junit
+[2026-12-30T18:54:24.834Z] Recording test results
+[2026-12-30T18:54:24.856Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Vérification Pact fournisseur)
+[Pipeline] sh
+[2026-12-30T18:54:25.236Z] + mvn -B -Dpact.test.omitCommit=true failsafe:integration-test failsafe:verify
+[2026-12-30T18:54:30.436Z] [INFO] Scanning for projects...
+[2026-12-30T18:54:30.436Z] [INFO]
+[2026-12-30T18:54:30.436Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-30T18:54:30.436Z] [INFO] Building code212-projets 1.0.0
+[2026-12-30T18:54:30.436Z] [INFO]   from pom.xml
+[2026-12-30T18:54:30.436Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-30T18:54:32.302Z] [INFO]
+[2026-12-30T18:54:32.302Z] [INFO] --- failsafe:3.5.2:integration-test (default-cli) @ code212-projets ---
+[2026-12-30T18:54:32.855Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-30T18:54:32.855Z] [INFO]
+[2026-12-30T18:54:32.855Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:54:32.855Z] [INFO]  T E S T S
+[2026-12-30T18:54:32.855Z] [INFO] -------------------------------------------------------
+[2026-12-30T18:54:34.717Z] [INFO] Running ma.uca.code212.BuildResultProviderPactIT
+[2026-12-30T18:54:34.717Z] SLF4J: No SLF4J providers were found.
+[2026-12-30T18:54:34.717Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-30T18:54:34.717Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-30T18:54:36.583Z]
+[2026-12-30T18:54:36.583Z] Verifying a pact between code212-projets and build-result-provider
+[2026-12-30T18:54:36.583Z]   [Using File target/pacts/code212-projets-build-result-provider.json]
+[2026-12-30T18:54:36.583Z]   Given a build result exists
+[2026-12-30T18:54:36.583Z]   a request for a build result
+[2026-12-30T18:54:36.583Z]
+[2026-12-30T18:54:36.583Z]   Comments:
+[2026-12-30T18:54:36.583Z]
+[2026-12-30T18:54:37.497Z]     returns a response which
+[2026-12-30T18:54:37.497Z]       has status code 200 (OK)
+[2026-12-30T18:54:37.497Z]       has a matching body (FAILED)
+[2026-12-30T18:54:37.497Z]
+[2026-12-30T18:54:37.497Z] Failures:
+[2026-12-30T18:54:37.498Z]
+[2026-12-30T18:54:37.498Z] 1) Verifying a pact between code212-projets and build-result-provider - a request for a build result has a matching body
+[2026-12-30T18:54:37.498Z]
+[2026-12-30T18:54:37.498Z]     1.1) body: $ Actual map is missing the following keys: commit
+[2026-12-30T18:54:37.498Z]
+[2026-12-30T18:54:37.498Z]         {
+[2026-12-30T18:54:37.498Z]           "buildNumber": 14,
+[2026-12-30T18:54:37.498Z]           "commit": "0123456789abcdef0123456789abcdef01234567",
+[2026-12-30T18:54:37.498Z]           "passed": true
+[2026-12-30T18:54:37.498Z]         }
+[2026-12-30T18:54:37.498Z]
+[2026-12-30T18:54:37.498Z]
+[2026-12-30T18:54:37.498Z]
+[2026-12-30T18:54:38.048Z] [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.284 s <<< FAILURE! -- in ma.uca.code212.BuildResultProviderPactIT
+[2026-12-30T18:54:38.048Z] [ERROR] ma.uca.code212.BuildResultProviderPactIT.verifyPact(PactVerificationContext)[1] -- Time elapsed: 1.636 s <<< FAILURE!
+[2026-12-30T18:54:38.048Z] java.lang.AssertionError:
+[2026-12-30T18:54:38.048Z] code212-projets - Upon a request for a build result
+[2026-12-30T18:54:38.048Z] Failures:
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z] 1) Verifying a pact between code212-projets and build-result-provider - a request for a build result has a matching body
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]     1.1) body: $ Actual map is missing the following keys: commit
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]         {
+[2026-12-30T18:54:38.048Z]           "buildNumber": 14,
+[2026-12-30T18:54:38.048Z]           "commit": "0123456789abcdef0123456789abcdef01234567",
+[2026-12-30T18:54:38.048Z]           "passed": true
+[2026-12-30T18:54:38.048Z]         }
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z] 	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+[2026-12-30T18:54:38.048Z] 	at ma.uca.code212.BuildResultProviderPactIT.verifyPact(BuildResultProviderPactIT.java:43)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ReferencePipeline$2$1.accept(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ReferencePipeline$Head.forEach(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ReferencePipeline$7$1.accept(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.ArrayList.forEach(Unknown Source)
+[2026-12-30T18:54:38.048Z] 	at java.base/java.util.ArrayList.forEach(Unknown Source)
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z] [INFO]
+[2026-12-30T18:54:38.048Z] [INFO] Results:
+[2026-12-30T18:54:38.048Z] [INFO]
+[2026-12-30T18:54:38.048Z] [ERROR] Failures:
+[2026-12-30T18:54:38.048Z] [ERROR]   BuildResultProviderPactIT.verifyPact:43 code212-projets - Upon a request for a build result
+[2026-12-30T18:54:38.048Z] Failures:
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z] 1) Verifying a pact between code212-projets and build-result-provider - a request for a build result has a matching body
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]     1.1) body: $ Actual map is missing the following keys: commit
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]         {
+[2026-12-30T18:54:38.048Z]           "buildNumber": 14,
+[2026-12-30T18:54:38.048Z]           "commit": "0123456789abcdef0123456789abcdef01234567",
+[2026-12-30T18:54:38.048Z]           "passed": true
+[2026-12-30T18:54:38.048Z]         }
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z]
+[2026-12-30T18:54:38.048Z] [INFO]
+[2026-12-30T18:54:38.048Z] [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[2026-12-30T18:54:38.048Z] [INFO]
+[2026-12-30T18:54:38.048Z] [INFO]
+[2026-12-30T18:54:38.048Z] [INFO] --- failsafe:3.5.2:verify (default-cli) @ code212-projets ---
+[2026-12-30T18:54:38.048Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:54:38.048Z] [INFO] BUILD FAILURE
+[2026-12-30T18:54:38.048Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:54:38.048Z] [INFO] Total time:  8.524 s
+[2026-12-30T18:54:38.048Z] [INFO] Finished at: 2026-12-30T18:54:37Z
+[2026-12-30T18:54:38.048Z] [INFO] ------------------------------------------------------------------------
+[2026-12-30T18:54:38.048Z] [ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.5.2:verify (default-cli) on project code212-projets: There are test failures.
+[2026-12-30T18:54:38.048Z] [ERROR]
+[2026-12-30T18:54:38.048Z] [ERROR] See /var/jenkins_home/workspace/code212-projets_chantier-02-pact/target/failsafe-reports for the individual test results.
+[2026-12-30T18:54:38.048Z] [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[2026-12-30T18:54:38.048Z] [ERROR] -> [Help 1]
+[2026-12-30T18:54:38.048Z] [ERROR]
+[2026-12-30T18:54:38.048Z] [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[2026-12-30T18:54:38.048Z] [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[2026-12-30T18:54:38.048Z] [ERROR]
+[2026-12-30T18:54:38.048Z] [ERROR] For more information about the errors and possible solutions, please read the following articles:
+[2026-12-30T18:54:38.048Z] [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Post stage
+[Pipeline] junit
+[2026-12-30T18:54:38.088Z] Recording test results
+[2026-12-30T18:54:38.110Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Packaging et couverture)
+Stage "Packaging et couverture" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compatibilité JDK)
+Stage "Compatibilité JDK" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] parallel
+[Pipeline] { (Branch: JDK 17)
+[Pipeline] { (Branch: JDK 21)
+[Pipeline] stage
+[Pipeline] { (JDK 17)
+[Pipeline] stage
+[Pipeline] { (JDK 21)
+Stage "JDK 17" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+Stage "JDK 21" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] }
+[2026-12-30T18:54:38.723Z] Failed in branch JDK 17
+[Pipeline] }
+[2026-12-30T18:54:38.737Z] Failed in branch JDK 21
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Analyse SonarQube)
+Stage "Analyse SonarQube" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality Gate)
+Stage "Quality Gate" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archivage du JAR)
+Stage "Archivage du JAR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approbation)
+Stage "Approbation" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promotion du JAR)
+Stage "Promotion du JAR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+
+GitHub has been notified of this commit’s build result
+
+Finished: FAILURE
