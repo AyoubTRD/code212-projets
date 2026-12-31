@@ -11,10 +11,11 @@ public final class Application {
 
     public static void main(String[] args) throws IOException {
         int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
-        var serveur = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        String host = System.getProperty("code212.host", "127.0.0.1");
+        var serveur = HttpServer.create(new InetSocketAddress(host, port), 0);
         serveur.createContext("/health", exchange -> repondre(exchange, "/health", "ok\n"));
         serveur.start();
-        System.out.println("Code 212 : http://127.0.0.1:" + serveur.getAddress().getPort());
+        System.out.println("Code 212 : http://" + host + ":" + serveur.getAddress().getPort());
     }
 
     private static void repondre(HttpExchange exchange, String route, String contenu)

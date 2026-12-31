@@ -10,7 +10,7 @@ pipeline {
 
     environment {
         JAR = 'target/code212-projets-1.0.0.jar'
-        PORT_DEMO = '8212'
+        REGISTRE = 'ghcr.io/ayoubtrd/code212-projets'
     }
 
     stages {
@@ -47,20 +47,10 @@ pipeline {
                     }
                 }
 
-                // Avec Docker sans root, Jenkins ne fixe pas l'utilisateur : Git refuserait alors le workspace.
                 stage('Compatibilité JDK') {
                     parallel {
-                        stage('JDK 17') {
-                            agent { docker { image 'maven:3.9.16-eclipse-temurin-17'; label 'docker'; args '-u 1000:1000' } }
-                            steps { verifierAvecJdk('17') }
-                            post { always { junit 'target/surefire-reports/TEST-*.xml' } }
-                        }
-
-                        stage('JDK 21') {
-                            agent { docker { image 'maven:3.9.16-eclipse-temurin-21'; label 'docker'; args '-u 1000:1000' } }
-                            steps { verifierAvecJdk('21') }
-                            post { always { junit 'target/surefire-reports/TEST-*.xml' } }
-                        }
+                        stage('JDK 17') { steps { verifierAvecJdk('17') } }
+                        stage('JDK 21') { steps { verifierAvecJdk('21') } }
                     }
                 }
 
@@ -92,7 +82,43 @@ pipeline {
                     steps {
                         sh 'sha256sum "$JAR" | tee code212-projets.sha256'
                         archiveArtifacts artifacts: "${JAR},code212-projets.sha256", fingerprint: true
-                        stash name: 'jar-valide', includes: "${JAR},code212-projets.sha256"
+                    }
+                }
+
+                stage('Image et provenance') {
+                    when { branch 'main' }
+                    steps {
+                        sh 'mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom'
+                        withDockerRegistry(url: 'https://ghcr.io', credentialsId: 'ghcr-code212') {
+                            sh 'bash livraison/publier.sh && bash livraison/tester.sh'
+                        }
+                        script { env.IMAGE_VALIDEE = readFile('target/image.txt').trim() }
+                        stash name: 'image-validee', includes: 'livraison/verifier.sh,target/image.txt'
+                    }
+                    post {
+                        always {
+                            archiveArtifacts artifacts: 'target/bom.json,target/provenance.json,target/image.txt,target/*.log', allowEmptyArchive: true, fingerprint: true
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Notification') {
+            when { branch 'main' }
+            steps {
+                // Un e-mail non envoyé ne doit pas empêcher la livraison.
+                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                    withCredentials([string(credentialsId: 'notify-emails', variable: 'DESTINATAIRES')]) {
+                        mail to: env.DESTINATAIRES,
+                            subject: "Approbation attendue : main #${env.BUILD_NUMBER}",
+                            body: """Le build main #${env.BUILD_NUMBER} a passé tous les contrôles. Il attend une approbation pendant 30 minutes.
+
+Approuver ou refuser : ${env.BUILD_URL}input/
+
+Commit : ${env.COMMIT_CONSTRUIT}
+Image : ${env.IMAGE_VALIDEE}
+"""
                     }
                 }
             }
@@ -103,9 +129,9 @@ pipeline {
                 beforeInput true
                 branch 'main'
             }
-            options { timeout(time: 5, unit: 'MINUTES') }
+            options { timeout(time: 30, unit: 'MINUTES') }
             input {
-                message 'Promouvoir le JAR validé par ce build ?'
+                message 'Promouvoir cette image vérifiée ?'
                 ok 'Promouvoir'
                 submitterParameter 'APPROBATEUR'
             }
@@ -114,7 +140,7 @@ pipeline {
             }
         }
 
-        stage('Promotion du JAR') {
+        stage('Promotion par digest') {
             when {
                 beforeAgent true
                 branch 'main'
@@ -122,28 +148,12 @@ pipeline {
             agent { label 'linux' }
             steps {
                 deleteDir()
-                unstash 'jar-valide'
-                sh label: 'Vérifier puis lancer le JAR', script: '''#!/bin/bash
-                    set -euo pipefail
-                    sha256sum -c code212-projets.sha256
-
-                    java -jar "$JAR" "$PORT_DEMO" > serveur.log 2>&1 &
-                    pid=$!
-                    trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; echo "Serveur $pid arrêté"' EXIT
-
-                    for essai in {1..20}; do
-                        sleep 1
-                        # Si le port est déjà pris, notre processus s'arrête : ne pas tester le serveur d'un autre.
-                        kill -0 "$pid" 2>/dev/null || { echo "Le serveur s'est arrêté"; cat serveur.log; exit 1; }
-                        statut=$(curl -s --max-time 2 -o health.txt -w '%{http_code}' "http://127.0.0.1:$PORT_DEMO/health" || true)
-                        echo "Essai $essai : HTTP $statut"
-                        if [ "$statut" = 200 ] && [ "$(cat health.txt)" = ok ]; then
-                            echo "GET /health : HTTP 200, contenu ok"
-                            exit 0
-                        fi
-                    done
-                    echo "Aucune réponse valide après 20 essais"; cat serveur.log; exit 1
-                '''
+                unstash 'image-validee'
+                withDockerRegistry(url: 'https://ghcr.io', credentialsId: 'ghcr-code212') {
+                    sh 'bash livraison/verifier.sh "$(cat target/image.txt)" "$IMAGE_VALIDEE" "$COMMIT_CONSTRUIT"'
+                }
+                writeFile file: 'promotion.txt', text: env.IMAGE_VALIDEE + '\n'
+                archiveArtifacts artifacts: 'promotion.txt', fingerprint: true
             }
         }
     }
@@ -154,14 +164,24 @@ boolean analyseSonarAutorisee() {
     return env.BRANCH_NAME == 'main'
 }
 
-// Chaque JDK a son workspace (alloué par Jenkins) et son dépôt Maven, pour ne rien partager en parallèle.
+// Chaque JDK a son workspace et son dépôt Maven, pour ne rien partager en parallèle.
+// Le conteneur tourne sur l'exécuteur du build : en demander un second bloquerait tout quand plusieurs builds arrivent ensemble.
+// Avec Docker sans root, Jenkins ne fixe pas l'utilisateur : sans -u, Git refuserait le workspace.
 void verifierAvecJdk(String jdk) {
-    checkout scm
-    sh label: "Versions JDK ${jdk}", script: '''
-        test "$(git rev-parse HEAD)" = "$COMMIT_CONSTRUIT"
-        echo "Commit $COMMIT_CONSTRUIT dans $WORKSPACE"
-        java -version
-        mvn -version
-    '''
-    sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean verify"
+    ws("${env.WORKSPACE}-jdk${jdk}") {
+        docker.image("maven:3.9.16-eclipse-temurin-${jdk}").inside('-u 1000:1000') {
+            checkout scm
+            sh label: "Versions JDK ${jdk}", script: '''
+                test "$(git rev-parse HEAD)" = "$COMMIT_CONSTRUIT"
+                echo "Commit $COMMIT_CONSTRUIT dans $WORKSPACE"
+                java -version
+                mvn -version
+            '''
+            try {
+                sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean verify"
+            } finally {
+                junit 'target/surefire-reports/TEST-*.xml'
+            }
+        }
+    }
 }

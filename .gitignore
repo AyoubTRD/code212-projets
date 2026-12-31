@@ -5,3 +5,4 @@ target/
 .env
 # Document de l’encadrant : ne pas republier
 Enonce_Classe_Projet_02_Code212_Projets.pdf
+/code212-projets.sha256

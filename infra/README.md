@@ -18,6 +18,6 @@ Sur le serveur, remplir aussi `JENKINS_PUBLIC_URL`, `TUNNEL_TOKEN`, `DOCKER_SOCK
 
 Les scripts visent `JENKINS_PUBLIC_URL` :
 
-- `index.sh <étiquette>` lance l'indexation manuelle du Multibranch (pas de webhook GitHub)
+- `index.sh <étiquette>` lance l'indexation manuelle du Multibranch, utile si le webhook GitHub, qui la déclenche à chaque push, est absent ou en panne
 - `build.sh code212-projets/<branche> <dossier> <étiquette>` lance un build et range ses preuves dans `preuves/<dossier>`
 - `approuver.sh code212-projets/main <build> proceedEmpty|abort` répond à une approbation
