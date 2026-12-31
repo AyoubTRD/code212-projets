@@ -1,0 +1,17 @@
+# Base du journal, sur cette machine seulement : pas de mot de passe, port ouvert sur 127.0.0.1.
+name: code212-suivi
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: code212
+      POSTGRES_DB: code212
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ["127.0.0.1:${LOGBOOK_DB_PORT:-5433}:5432"]
+    volumes: ["donnees:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U code212"]
+      interval: 1s
+      retries: 30
+volumes:
+  donnees:
