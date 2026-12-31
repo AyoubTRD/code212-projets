@@ -1,8 +1,8 @@
-# Build result contract (proposal for Chantier 02)
+# Build result contract (Chantier 02)
 
-**Status:** proposal to confirm with A before implementing the Pact tests. This defines a test boundary only; it does not prescribe A's domain model or a production endpoint.
+**Decision:** The Pact consumer uses `GET /build-result`. Its successful JSON response has `commit` as a full Git SHA string, `buildNumber` as an integer, and `passed` as a boolean. The provider remains a test-only simulation; no production route is required by this contract.
 
-## Proposed HTTP interaction
+## Pact HTTP interaction
 
 - **Method:** `GET`
 - **Path:** `/build-result`
@@ -18,23 +18,21 @@
 
 ## Field meaning
 
-| Field | Proposed JSON type | Meaning |
+| Field | JSON type | Meaning |
 |---|---|---|
 | `commit` | string | Full Git SHA of the exact revision tested (40 lowercase hexadecimal characters). |
 | `buildNumber` | integer | Positive Jenkins build number that produced this result. |
 | `passed` | boolean | Whether that build passed its required checks. |
 
-The consumer must not apply a result to a submission whose SHA differs from `commit`. That mismatch is a business-rule test in addition to Pact's structural interaction check. A missing `commit` must fail provider verification and prevent the Jenkins promotion path.
+A missing `commit` fails provider verification and blocks the pipeline before promotion. The consumer must also refuse to apply a result whose SHA differs from the submission's commit; that is a business rule in addition to Pact's structural interaction check.
 
 ## Test boundary
 
-The provider may be a small HTTP server used only by tests, as allowed by the assignment. Pact generation and provider verification should run sequentially in the same pipeline build, with verification before approval or promotion. No production route or real Jenkins API integration is implied by this proposal.
+The provider is a small HTTP server used only by tests. Pact generation and provider verification run sequentially in the same pipeline build, with verification before approval or promotion. This contract does not require a production route or real Jenkins API integration.
 
-## Confirm with A before locking the Pact
+## Submission model integration
 
-1. Is `/build-result` the agreed path, or should the interaction identify a project/revision in its path or query?
-2. Should `buildNumber` be a JSON integer, or a string matching Jenkins' `BUILD_NUMBER` environment variable?
-3. Does A's submission model have a preferred method/interface for applying a build result and rejecting a mismatched SHA?
+The application represents the response with `BuildResult(commit, buildNumber, passed)`. `Submission.applyBuildResult(BuildResult)` accepts a result only when its `commit` matches the submission's commit; otherwise it rejects the result. `SubmissionTest.refuseLeResultatDUnAutreCommit` covers this domain rule independently of the Pact contract test.
 
 ## Local red/green reproduction
 
@@ -48,4 +46,4 @@ mvn -B failsafe:integration-test failsafe:verify
 
 The second command is expected to fail with `Actual map is missing ... commit`; the third should pass after the provider returns the field again. Jenkins exposes the same switch as the default-off `PACT_DEMO_OMIT_COMMIT` parameter. A build with it enabled should fail in provider verification before packaging, approval or promotion.
 
-The mismatched-SHA check currently exercises the test-side consumer adapter because A's submission model is not present on this branch. Move or repeat that assertion at A's domain seam when the model becomes available.
+The mismatched-SHA rule is enforced by `Submission.applyBuildResult` and covered by `SubmissionTest.refuseLeResultatDUnAutreCommit`; the Pact test separately verifies the HTTP response shape and consumer interaction.
