@@ -1,6 +1,7 @@
 jenkins:
   systemMessage: "Code 212 Projets"
-  numExecutors: 4
+  # Chaque build en occupe un et en demande un autre pour les JDK : à 4, quatre builds simultanés se bloquent.
+  numExecutors: 8
   labelString: "linux docker"
   mode: NORMAL
   securityRealm:
