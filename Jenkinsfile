@@ -46,9 +46,9 @@ pipeline {
                     }
                 }
 
-                stage('Vérification Pact fournisseur') {
+                stage('Tests d\'intégration : Pact et PostgreSQL') {
                     steps {
-                        sh "mvn -B -Dpact.test.omitCommit=${params.PACT_DEMO_OMIT_COMMIT} failsafe:integration-test failsafe:verify"
+                        sh "mvn -B -Dpact.test.omitCommit=${params.PACT_DEMO_OMIT_COMMIT} jacoco:prepare-agent failsafe:integration-test failsafe:verify"
                     }
                     post {
                         always {

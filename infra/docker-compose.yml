@@ -9,6 +9,8 @@ services:
       JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Duser.timezone=Africa/Casablanca"
       CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
       TZ: Africa/Casablanca
+      # Testcontainers monte le socket depuis l'hôte, dont le chemin diffère quand Docker tourne sans root.
+      TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: ${DOCKER_SOCK:-/var/run/docker.sock}
     env_file: .env
     volumes:
       - jenkins_home:/var/jenkins_home

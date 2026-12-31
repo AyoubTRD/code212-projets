@@ -21,6 +21,17 @@ public final class Submission {
         this.commit = commit;
     }
 
+    /** Reconstruit une soumission lue en base, sans rejouer ses transitions. */
+    static Submission restore(String project, String revision, String commit, Status status,
+                              BuildResult buildResult, String approvedDigest, boolean labelled) {
+        var submission = new Submission(project, revision, commit);
+        submission.status = status;
+        submission.buildResult = buildResult;
+        submission.approvedDigest = approvedDigest;
+        submission.productLabel = labelled ? new ProductLabel(commit, approvedDigest) : null;
+        return submission;
+    }
+
     /** VERIFYING vers VERIFIED ou TO_FIX. Recevoir deux fois le même résultat ne change rien. */
     public void applyBuildResult(BuildResult result) {
         if (!commit.equals(result.commit())) {
