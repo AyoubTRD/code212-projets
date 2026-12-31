@@ -13,9 +13,21 @@ public final class Application {
         int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
         String host = System.getProperty("code212.host", "127.0.0.1");
         var serveur = HttpServer.create(new InetSocketAddress(host, port), 0);
-        serveur.createContext("/health", exchange -> repondre(exchange, "/health", "ok\n"));
+        long retard = Long.parseLong(System.getenv().getOrDefault("CODE212_DELAY_MS", "0"));
+        serveur.createContext("/health", exchange -> {
+            attendre(retard);
+            repondre(exchange, "/health", "ok\n");
+        });
         serveur.start();
         System.out.println("Code 212 : http://" + host + ":" + serveur.getAddress().getPort());
+    }
+
+    private static void attendre(long millisecondes) {
+        try {
+            Thread.sleep(millisecondes);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private static void repondre(HttpExchange exchange, String route, String contenu)
