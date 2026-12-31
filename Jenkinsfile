@@ -47,20 +47,10 @@ pipeline {
                     }
                 }
 
-                // Avec Docker sans root, Jenkins ne fixe pas l'utilisateur : Git refuserait alors le workspace.
                 stage('Compatibilité JDK') {
                     parallel {
-                        stage('JDK 17') {
-                            agent { docker { image 'maven:3.9.16-eclipse-temurin-17'; label 'docker'; args '-u 1000:1000' } }
-                            steps { verifierAvecJdk('17') }
-                            post { always { junit 'target/surefire-reports/TEST-*.xml' } }
-                        }
-
-                        stage('JDK 21') {
-                            agent { docker { image 'maven:3.9.16-eclipse-temurin-21'; label 'docker'; args '-u 1000:1000' } }
-                            steps { verifierAvecJdk('21') }
-                            post { always { junit 'target/surefire-reports/TEST-*.xml' } }
-                        }
+                        stage('JDK 17') { steps { verifierAvecJdk('17') } }
+                        stage('JDK 21') { steps { verifierAvecJdk('21') } }
                     }
                 }
 
@@ -114,12 +104,32 @@ pipeline {
             }
         }
 
+        stage('Notification') {
+            when { branch 'main' }
+            steps {
+                // Un e-mail non envoyé ne doit pas empêcher la livraison.
+                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                    withCredentials([string(credentialsId: 'notify-emails', variable: 'DESTINATAIRES')]) {
+                        mail to: env.DESTINATAIRES,
+                            subject: "Approbation attendue : main #${env.BUILD_NUMBER}",
+                            body: """Le build main #${env.BUILD_NUMBER} a passé tous les contrôles. Il attend une approbation pendant 30 minutes.
+
+Approuver ou refuser : ${env.BUILD_URL}input/
+
+Commit : ${env.COMMIT_CONSTRUIT}
+Image : ${env.IMAGE_VALIDEE}
+"""
+                    }
+                }
+            }
+        }
+
         stage('Approbation') {
             when {
                 beforeInput true
                 branch 'main'
             }
-            options { timeout(time: 5, unit: 'MINUTES') }
+            options { timeout(time: 30, unit: 'MINUTES') }
             input {
                 message 'Promouvoir cette image vérifiée ?'
                 ok 'Promouvoir'
@@ -154,14 +164,24 @@ boolean analyseSonarAutorisee() {
     return env.BRANCH_NAME == 'main'
 }
 
-// Chaque JDK a son workspace (alloué par Jenkins) et son dépôt Maven, pour ne rien partager en parallèle.
+// Chaque JDK a son workspace et son dépôt Maven, pour ne rien partager en parallèle.
+// Le conteneur tourne sur l'exécuteur du build : en demander un second bloquerait tout quand plusieurs builds arrivent ensemble.
+// Avec Docker sans root, Jenkins ne fixe pas l'utilisateur : sans -u, Git refuserait le workspace.
 void verifierAvecJdk(String jdk) {
-    checkout scm
-    sh label: "Versions JDK ${jdk}", script: '''
-        test "$(git rev-parse HEAD)" = "$COMMIT_CONSTRUIT"
-        echo "Commit $COMMIT_CONSTRUIT dans $WORKSPACE"
-        java -version
-        mvn -version
-    '''
-    sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean verify"
+    ws("${env.WORKSPACE}-jdk${jdk}") {
+        docker.image("maven:3.9.16-eclipse-temurin-${jdk}").inside('-u 1000:1000') {
+            checkout scm
+            sh label: "Versions JDK ${jdk}", script: '''
+                test "$(git rev-parse HEAD)" = "$COMMIT_CONSTRUIT"
+                echo "Commit $COMMIT_CONSTRUIT dans $WORKSPACE"
+                java -version
+                mvn -version
+            '''
+            try {
+                sh label: "Tests JDK ${jdk}", script: "mvn -B -Dmaven.repo.local=/var/jenkins_home/.m2-jdk${jdk} clean verify"
+            } finally {
+                junit 'target/surefire-reports/TEST-*.xml'
+            }
+        }
+    }
 }

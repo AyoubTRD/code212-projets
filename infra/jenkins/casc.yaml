@@ -1,6 +1,6 @@
 jenkins:
   systemMessage: "Code 212 Projets"
-  # Chaque build en occupe un et en demande un autre pour les JDK : à 4, quatre builds simultanés se bloquent.
+  # Les branches qui ont encore l’ancien Jenkinsfile demandent un exécuteur de plus par JDK : à 4, elles se bloquaient.
   numExecutors: 8
   labelString: "linux docker"
   mode: NORMAL
@@ -46,10 +46,33 @@ credentials:
               description: "Publication des images sur GHCR"
               username: "${GITHUB_USER}"
               password: "${GHCR_TOKEN}"
+          - string:
+              scope: GLOBAL
+              id: "github-webhook-secret"
+              description: "Secret HMAC du webhook GitHub"
+              secret: "${GITHUB_WEBHOOK_SECRET:-}"
+          # Secret pour que les adresses soient masquées dans les journaux.
+          - string:
+              scope: GLOBAL
+              id: "notify-emails"
+              description: "Destinataires des demandes d'approbation"
+              secret: "${NOTIFY_EMAILS:-}"
 
 unclassified:
   location:
     url: "${JENKINS_PUBLIC_URL}/"
+    adminAddress: "Jenkins Code 212 <${SMTP_USER:-jenkins@localhost}>"
+  mailer:
+    smtpHost: "smtp.gmail.com"
+    smtpPort: "465"
+    useSsl: true
+    charset: "UTF-8"
+    authentication:
+      username: "${SMTP_USER:-}"
+      password: "${SMTP_PASSWORD:-}"
+  gitHubPluginConfig:
+    hookSecretConfigs:
+      - credentialsId: "github-webhook-secret"
   sonarGlobalConfiguration:
     buildWrapperEnabled: true
     installations:
