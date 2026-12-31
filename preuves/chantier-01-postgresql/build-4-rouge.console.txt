@@ -1,0 +1,357 @@
+Push event to branch chantier-01-postgresql
+Connecting to https://api.github.com using AyoubTRD/****** (Jeton GitHub limité au dépôt code212-projets)
+Obtained Jenkinsfile from 28d17ee1784ee891aad15ddbe718c304ad8c2473
+[Pipeline] Start of Pipeline
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Construction)
+[Pipeline] node
+[2026-12-31T14:37:29.678Z] Running on Jenkins in /var/jenkins_home/workspace/2-projets_chantier-01-postgresql
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-31T14:37:29.901Z] The recommended git tool is: NONE
+[2026-12-31T14:37:29.902Z] using credential github-token
+[2026-12-31T14:37:29.917Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/2-projets_chantier-01-postgresql/.git # timeout=10
+[2026-12-31T14:37:29.932Z] Fetching changes from the remote Git repository
+[2026-12-31T14:37:29.938Z]  > git config remote.origin.url https://github.com/AyoubTRD/code212-projets.git # timeout=10
+[2026-12-31T14:37:29.953Z] Fetching without tags
+[2026-12-31T14:37:29.953Z] Fetching upstream changes from https://github.com/AyoubTRD/code212-projets.git
+[2026-12-31T14:37:29.953Z]  > git --version # timeout=10
+[2026-12-31T14:37:29.962Z]  > git --version # 'git version 2.47.3'
+[2026-12-31T14:37:29.962Z] using GIT_ASKPASS to set credentials Jeton GitHub limité au dépôt code212-projets
+[2026-12-31T14:37:29.972Z]  > git fetch --no-tags --force --progress -- https://github.com/AyoubTRD/code212-projets.git +refs/heads/chantier-01-postgresql:refs/remotes/origin/chantier-01-postgresql # timeout=10
+[2026-12-31T14:37:30.254Z] Checking out Revision 28d17ee1784ee891aad15ddbe718c304ad8c2473 (chantier-01-postgresql)
+[2026-12-31T14:37:30.254Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-31T14:37:30.264Z]  > git checkout -f 28d17ee1784ee891aad15ddbe718c304ad8c2473 # timeout=10
+[2026-12-31T14:37:30.288Z] Commit message: "Démonstration : migration volontairement défectueuse (#2)"
+[2026-12-31T14:37:30.288Z]  > git rev-list --no-walk 5eda1607d46a0271b10ec220b06dd844be95deb7 # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-31T14:37:31.289Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tests unitaires et contrat consommateur)
+[Pipeline] sh
+[2026-12-31T14:37:31.758Z] + mvn -B clean test
+[2026-12-31T14:37:35.884Z] [INFO] Scanning for projects...
+[2026-12-31T14:37:35.884Z] [INFO] 
+[2026-12-31T14:37:35.884Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-31T14:37:35.884Z] [INFO] Building code212-projets 1.0.0
+[2026-12-31T14:37:35.884Z] [INFO]   from pom.xml
+[2026-12-31T14:37:35.884Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-31T14:37:38.369Z] [INFO] 
+[2026-12-31T14:37:38.369Z] [INFO] --- clean:3.2.0:clean (default-clean) @ code212-projets ---
+[2026-12-31T14:37:38.369Z] [INFO] Deleting /var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target
+[2026-12-31T14:37:38.369Z] [INFO] 
+[2026-12-31T14:37:38.369Z] [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ code212-projets ---
+[2026-12-31T14:37:38.369Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target/jacoco.exec
+[2026-12-31T14:37:38.369Z] [INFO] 
+[2026-12-31T14:37:38.369Z] [INFO] --- resources:3.4.0:resources (default-resources) @ code212-projets ---
+[2026-12-31T14:37:38.621Z] [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-31T14:37:38.621Z] [INFO] 
+[2026-12-31T14:37:38.621Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ code212-projets ---
+[2026-12-31T14:37:39.205Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-31T14:37:39.205Z] [INFO] Compiling 6 source files with javac [debug release 17] to target/classes
+[2026-12-31T14:37:41.693Z] [INFO] 
+[2026-12-31T14:37:41.693Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ code212-projets ---
+[2026-12-31T14:37:41.693Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/2-projets_chantier-01-postgresql/src/test/resources
+[2026-12-31T14:37:41.693Z] [INFO] 
+[2026-12-31T14:37:41.693Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ code212-projets ---
+[2026-12-31T14:37:41.693Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-31T14:37:41.693Z] [INFO] Compiling 7 source files with javac [debug release 17] to target/test-classes
+[2026-12-31T14:37:43.558Z] [INFO] 
+[2026-12-31T14:37:43.558Z] [INFO] --- surefire:3.5.2:test (default-test) @ code212-projets ---
+[2026-12-31T14:37:43.558Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-31T14:37:43.558Z] [INFO] 
+[2026-12-31T14:37:43.558Z] [INFO] -------------------------------------------------------
+[2026-12-31T14:37:43.558Z] [INFO]  T E S T S
+[2026-12-31T14:37:43.558Z] [INFO] -------------------------------------------------------
+[2026-12-31T14:37:46.792Z] SLF4J: No SLF4J providers were found.
+[2026-12-31T14:37:46.792Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-31T14:37:46.792Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-31T14:37:46.792Z] [INFO] Running ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-31T14:37:54.824Z] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.794 s -- in ma.uca.code212.BuildResultConsumerPactTest
+[2026-12-31T14:37:54.824Z] [INFO] Running ma.uca.code212.SubmissionTest
+[2026-12-31T14:37:54.824Z] [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.177 s -- in ma.uca.code212.SubmissionTest
+[2026-12-31T14:37:54.824Z] [INFO] Running ma.uca.code212.ApplicationTest
+[2026-12-31T14:37:55.076Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 s -- in ma.uca.code212.ApplicationTest
+[2026-12-31T14:37:55.628Z] [INFO] 
+[2026-12-31T14:37:55.628Z] [INFO] Results:
+[2026-12-31T14:37:55.628Z] [INFO] 
+[2026-12-31T14:37:55.628Z] [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-31T14:37:55.628Z] [INFO] 
+[2026-12-31T14:37:55.628Z] [INFO] ------------------------------------------------------------------------
+[2026-12-31T14:37:55.628Z] [INFO] BUILD SUCCESS
+[2026-12-31T14:37:55.628Z] [INFO] ------------------------------------------------------------------------
+[2026-12-31T14:37:55.628Z] [INFO] Total time:  20.115 s
+[2026-12-31T14:37:55.628Z] [INFO] Finished at: 2026-12-31T14:37:55Z
+[2026-12-31T14:37:55.628Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] junit
+[2026-12-31T14:37:55.663Z] Recording test results
+[2026-12-31T14:37:55.714Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tests d'intégration : Pact et PostgreSQL)
+[Pipeline] sh
+[2026-12-31T14:37:56.162Z] + mvn -B -Dpact.test.omitCommit=false jacoco:prepare-agent failsafe:integration-test failsafe:verify
+[2026-12-31T14:38:00.292Z] [INFO] Scanning for projects...
+[2026-12-31T14:38:00.543Z] [INFO] 
+[2026-12-31T14:38:00.543Z] [INFO] -------------------< ma.uca.code212:code212-projets >-------------------
+[2026-12-31T14:38:00.543Z] [INFO] Building code212-projets 1.0.0
+[2026-12-31T14:38:00.543Z] [INFO]   from pom.xml
+[2026-12-31T14:38:00.543Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-31T14:38:03.035Z] [INFO] 
+[2026-12-31T14:38:03.035Z] [INFO] --- jacoco:0.8.16:prepare-agent (default-cli) @ code212-projets ---
+[2026-12-31T14:38:03.035Z] [INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target/jacoco.exec
+[2026-12-31T14:38:03.035Z] [INFO] 
+[2026-12-31T14:38:03.035Z] [INFO] --- failsafe:3.5.2:integration-test (default-cli) @ code212-projets ---
+[2026-12-31T14:38:03.590Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-31T14:38:03.590Z] [INFO] 
+[2026-12-31T14:38:03.590Z] [INFO] -------------------------------------------------------
+[2026-12-31T14:38:03.590Z] [INFO]  T E S T S
+[2026-12-31T14:38:03.590Z] [INFO] -------------------------------------------------------
+[2026-12-31T14:38:06.825Z] [INFO] Running ma.uca.code212.SubmissionRepositoryIT
+[2026-12-31T14:38:06.825Z] SLF4J: No SLF4J providers were found.
+[2026-12-31T14:38:06.825Z] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-31T14:38:06.825Z] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-31T14:38:16.711Z] Dec 31, 2026 2:38:16 PM org.flywaydb.core.FlywayExecutor info
+[2026-12-31T14:38:16.711Z] INFO: Environment: default
+[2026-12-31T14:38:16.711Z] Dec 31, 2026 2:38:16 PM org.flywaydb.core.FlywayExecutor info
+[2026-12-31T14:38:16.711Z] INFO: Database: jdbc:postgresql:******** (PostgreSQL 17.12)
+[2026-12-31T14:38:16.962Z] Dec 31, 2026 2:38:16 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory info
+[2026-12-31T14:38:16.962Z] INFO: Schema history table "public"."flyway_schema_history" does not exist yet
+[2026-12-31T14:38:16.962Z] Dec 31, 2026 2:38:16 PM org.flywaydb.core.internal.command.DbValidate info
+[2026-12-31T14:38:16.962Z] INFO: Successfully validated 1 migration (execution time 00:00.079s)
+[2026-12-31T14:38:17.214Z] Dec 31, 2026 2:38:16 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory info
+[2026-12-31T14:38:17.214Z] INFO: Creating Schema History table "public"."flyway_schema_history" ...
+[2026-12-31T14:38:17.466Z] Dec 31, 2026 2:38:17 PM org.flywaydb.core.internal.command.DbMigrate info
+[2026-12-31T14:38:17.466Z] INFO: Current version of schema "public": << Empty Schema >>
+[2026-12-31T14:38:17.469Z] Dec 31, 2026 2:38:17 PM org.flywaydb.core.internal.command.DbMigrate info
+[2026-12-31T14:38:17.469Z] INFO: Migrating schema "public" to version "1 - creer les soumissions"
+[2026-12-31T14:38:17.720Z] Dec 31, 2026 2:38:17 PM org.flywaydb.core.internal.command.DbMigrate error
+[2026-12-31T14:38:17.720Z] SEVERE: Migration of schema "public" to version "1 - creer les soumissions" failed! Changes successfully rolled back.
+[2026-12-31T14:38:18.275Z] [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 11.52 s <<< FAILURE! -- in ma.uca.code212.SubmissionRepositoryIT
+[2026-12-31T14:38:18.275Z] [ERROR] ma.uca.code212.SubmissionRepositoryIT -- Time elapsed: 11.52 s <<< ERROR!
+[2026-12-31T14:38:18.275Z] org.flywaydb.core.internal.exception.FlywayMigrateException: 
+[2026-12-31T14:38:18.275Z] Failed to execute script V1__creer_les_soumissions.sql
+[2026-12-31T14:38:18.275Z] ------------------------------------------------------
+[2026-12-31T14:38:18.275Z] SQL State  : 42704
+[2026-12-31T14:38:18.275Z] Error Code : 0
+[2026-12-31T14:38:18.275Z] Message    : ERROR: type "bolean" does not exist
+[2026-12-31T14:38:18.275Z]   Position: 442
+[2026-12-31T14:38:18.275Z] Location   : db/migration/V1__creer_les_soumissions.sql (/var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target/classes/db/migration/V1__creer_les_soumissions.sql)
+[2026-12-31T14:38:18.275Z] Line       : 1
+[2026-12-31T14:38:18.275Z] Statement  : Run Flyway with -X option to see the actual statement causing the problem
+[2026-12-31T14:38:18.275Z] 
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:462)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$0(DbMigrate.java:326)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:60)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:325)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:288)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:159)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:80)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:63)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:60)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:63)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:104)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:177)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:159)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:111)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.MigrateCommandExtension.lambda$handle$0(MigrateCommandExtension.java:151)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:242)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:125)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.MigrateCommandExtension.handle(MigrateCommandExtension.java:81)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.Flyway.migrate(Flyway.java:160)
+[2026-12-31T14:38:18.275Z] 	at ma.uca.code212.SubmissionRepositoryIT.migrer(SubmissionRepositoryIT.java:34)
+[2026-12-31T14:38:18.275Z] 	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+[2026-12-31T14:38:18.275Z] 	at java.base/java.util.ArrayList.forEach(Unknown Source)
+[2026-12-31T14:38:18.275Z] Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Failed to execute script V1__creer_les_soumissions.sql
+[2026-12-31T14:38:18.275Z] ------------------------------------------------------
+[2026-12-31T14:38:18.275Z] SQL State  : 42704
+[2026-12-31T14:38:18.275Z] Error Code : 0
+[2026-12-31T14:38:18.275Z] Message    : ERROR: type "bolean" does not exist
+[2026-12-31T14:38:18.275Z]   Position: 442
+[2026-12-31T14:38:18.275Z] Location   : db/migration/V1__creer_les_soumissions.sql (/var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target/classes/db/migration/V1__creer_les_soumissions.sql)
+[2026-12-31T14:38:18.275Z] Line       : 1
+[2026-12-31T14:38:18.275Z] Statement  : Run Flyway with -X option to see the actual statement causing the problem
+[2026-12-31T14:38:18.275Z] 
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.proprietaryStubs.ErrorOverridesSupportStub.handleException(ErrorOverridesSupportStub.java:42)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:296)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:257)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:148)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:76)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:64)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:63)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:451)
+[2026-12-31T14:38:18.275Z] 	... 21 more
+[2026-12-31T14:38:18.275Z] Caused by: org.postgresql.util.PSQLException: ERROR: type "bolean" does not exist
+[2026-12-31T14:38:18.275Z]   Position: 442
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:3050)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2709)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:467)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+[2026-12-31T14:38:18.275Z] 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:229)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:93)
+[2026-12-31T14:38:18.275Z] 	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:248)
+[2026-12-31T14:38:18.275Z] 	... 27 more
+[2026-12-31T14:38:18.275Z] 
+[2026-12-31T14:38:18.275Z] [INFO] Running ma.uca.code212.BuildResultProviderPactIT
+[2026-12-31T14:38:23.480Z] 
+[2026-12-31T14:38:23.480Z] Verifying a pact between code212-projets and build-result-provider
+[2026-12-31T14:38:23.480Z]   [Using File target/pacts/code212-projets-build-result-provider.json]
+[2026-12-31T14:38:23.480Z]   Given a build result exists
+[2026-12-31T14:38:23.480Z]   a request for a build result
+[2026-12-31T14:38:23.480Z] 
+[2026-12-31T14:38:23.480Z]   Comments:
+[2026-12-31T14:38:23.480Z] 
+[2026-12-31T14:38:23.731Z]     returns a response which
+[2026-12-31T14:38:23.731Z]       has status code 200 (OK)
+[2026-12-31T14:38:23.731Z]       has a matching body (OK)
+[2026-12-31T14:38:23.731Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.501 s -- in ma.uca.code212.BuildResultProviderPactIT
+[2026-12-31T14:38:23.981Z] [INFO] 
+[2026-12-31T14:38:23.982Z] [INFO] Results:
+[2026-12-31T14:38:23.982Z] [INFO] 
+[2026-12-31T14:38:23.982Z] [ERROR] Errors: 
+[2026-12-31T14:38:23.982Z] [ERROR]   SubmissionRepositoryIT.migrer:34 » FlywayMigrate Failed to execute script V1__creer_les_soumissions.sql
+[2026-12-31T14:38:23.982Z] ------------------------------------------------------
+[2026-12-31T14:38:23.982Z] SQL State  : 42704
+[2026-12-31T14:38:23.982Z] Error Code : 0
+[2026-12-31T14:38:23.982Z] Message    : ERROR: type "bolean" does not exist
+[2026-12-31T14:38:23.982Z]   Position: 442
+[2026-12-31T14:38:23.982Z] Location   : db/migration/V1__creer_les_soumissions.sql (/var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target/classes/db/migration/V1__creer_les_soumissions.sql)
+[2026-12-31T14:38:23.982Z] Line       : 1
+[2026-12-31T14:38:23.982Z] Statement  : Run Flyway with -X option to see the actual statement causing the problem
+[2026-12-31T14:38:23.983Z] 
+[2026-12-31T14:38:23.983Z] [INFO] 
+[2026-12-31T14:38:23.983Z] [ERROR] Tests run: 2, Failures: 0, Errors: 1, Skipped: 0
+[2026-12-31T14:38:23.983Z] [INFO] 
+[2026-12-31T14:38:23.983Z] [INFO] 
+[2026-12-31T14:38:23.983Z] [INFO] --- failsafe:3.5.2:verify (default-cli) @ code212-projets ---
+[2026-12-31T14:38:23.983Z] [INFO] ------------------------------------------------------------------------
+[2026-12-31T14:38:23.983Z] [INFO] BUILD FAILURE
+[2026-12-31T14:38:23.983Z] [INFO] ------------------------------------------------------------------------
+[2026-12-31T14:38:23.983Z] [INFO] Total time:  24.153 s
+[2026-12-31T14:38:23.983Z] [INFO] Finished at: 2026-12-31T14:38:23Z
+[2026-12-31T14:38:23.983Z] [INFO] ------------------------------------------------------------------------
+[2026-12-31T14:38:23.983Z] [ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.5.2:verify (default-cli) on project code212-projets: 
+[2026-12-31T14:38:23.983Z] [ERROR] 
+[2026-12-31T14:38:23.983Z] [ERROR] See /var/jenkins_home/workspace/2-projets_chantier-01-postgresql/target/failsafe-reports for the individual test results.
+[2026-12-31T14:38:23.983Z] [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[2026-12-31T14:38:23.983Z] [ERROR] -> [Help 1]
+[2026-12-31T14:38:23.983Z] [ERROR] 
+[2026-12-31T14:38:23.983Z] [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[2026-12-31T14:38:23.983Z] [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[2026-12-31T14:38:23.983Z] [ERROR] 
+[2026-12-31T14:38:23.983Z] [ERROR] For more information about the errors and possible solutions, please read the following articles:
+[2026-12-31T14:38:23.983Z] [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Post stage
+[Pipeline] junit
+[2026-12-31T14:38:24.434Z] Recording test results
+[2026-12-31T14:38:24.500Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Packaging et couverture)
+Stage "Packaging et couverture" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compatibilité JDK)
+Stage "Compatibilité JDK" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] parallel
+[Pipeline] { (Branch: JDK 17)
+[Pipeline] { (Branch: JDK 21)
+[Pipeline] stage
+[Pipeline] { (JDK 17)
+[Pipeline] stage
+[Pipeline] { (JDK 21)
+Stage "JDK 17" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+Stage "JDK 21" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] }
+[2026-12-31T14:38:25.556Z] Failed in branch JDK 17
+[Pipeline] }
+[2026-12-31T14:38:25.579Z] Failed in branch JDK 21
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Analyse SonarQube)
+Stage "Analyse SonarQube" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality Gate)
+Stage "Quality Gate" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archivage du JAR)
+Stage "Archivage du JAR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image et provenance)
+Stage "Image et provenance" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Notification)
+Stage "Notification" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approbation)
+Stage "Approbation" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promotion par digest)
+Stage "Promotion par digest" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+
+GitHub has been notified of this commit’s build result
+
+Finished: FAILURE
