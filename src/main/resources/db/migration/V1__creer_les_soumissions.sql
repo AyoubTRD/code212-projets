@@ -7,7 +7,7 @@ CREATE TABLE submission (
     build_number integer,
     build_passed boolean,
     digest       text    CHECK (digest ~ '^sha256:[0-9a-f]{64}$'),
-    labelled     bolean NOT NULL DEFAULT false,
+    labelled     boolean NOT NULL DEFAULT false,
     PRIMARY KEY (project, revision),
     -- Le Product Label est réservé aux versions qui ont réussi leur recette.
     CHECK (NOT labelled OR status = 'READY')
